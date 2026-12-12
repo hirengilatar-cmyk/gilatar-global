@@ -154,7 +154,7 @@ input[type=checkbox]{accent-color:#8b78ed}
 
 <section class="panel" id="ai">
 <h2>🧠 GILATAR AI Teacher</h2>
-<p class="muted">ગુજરાતી, Gujarati transliteration અથવા Englishમાં પ્રશ્ન પૂછો.</p>
+<p class="muted">ગુજરાતી, Gujarati transliteration અથવા Englishમાં પ્રશ્ન પૂછો. સામાન્ય પ્રશ્નો માટે Fast Response Mode ચાલુ છે.</p>
 <div id="chatLog" class="chatlog"></div>
 <label>Your Question</label>
 <textarea id="question" placeholder="તમારો પ્રશ્ન અહીં લખો..."></textarea>
@@ -179,7 +179,7 @@ input[type=checkbox]{accent-color:#8b78ed}
 <div class="tile"><h3>Personal Growth</h3><p>સમય વ્યવસ્થાપન, લક્ષ્ય અને સારી આદતો.</p></div>
 </div>
 <div class="tile">
-<h3>📈 Course Progress • 31.0</h3>
+<h3>📈 Course Progress • 33.0</h3>
 <p id="courseProgressText">તમારા પાઠ પૂર્ણ કરો અને તમારી પ્રગતિ જુઓ.</p>
 </div>
 <div id="lessonCatalog" class="grid"></div>
@@ -356,7 +356,7 @@ async function askAI(){
 
  const box=document.createElement("div");
  box.className="output";
- box.textContent="GILATAR જવાબ તૈયાર કરી રહ્યું છે...";
+ box.textContent="GILATAR ઝડપથી જવાબ તૈયાર કરી રહ્યું છે...";
  document.getElementById("chatLog").appendChild(box);
 
  try{
@@ -367,7 +367,7 @@ async function askAI(){
     question,
     display_name:currentName(),
     memory_context:getMemoryContext(),
-    chat_context:chat.slice(-8).map(x=>x.type+": "+x.text).join("\\n")
+     chat_context:chat.slice(-8).map(x=>x.type+": "+x.text).join("\n")
    })
   });
   const d=await r.json();
@@ -524,7 +524,7 @@ async function doSearch(){
 }
 
 function downloadBackup(){
- const data={app:"GILATAR",version:"31.0",created:new Date().toISOString(),data:{}};
+ const data={app:"GILATAR",version:"33.0",created:new Date().toISOString(),data:{}};
  Object.values(KEYS).forEach(k=>data.data[k]=read(k,[]));
  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
  const url=URL.createObjectURL(blob);
