@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#020817">
-<title>GILATAR GLOBAL 30.0</title>
+<title>GILATAR GLOBAL 31.0</title>
 
 <style>
 :root{
@@ -64,7 +64,7 @@ a{color:var(--cyan);overflow-wrap:anywhere}
 <header>
 <div class="brand">GILATAR</div>
 <div class="online">● GLOBAL AI LEARNING HUB</div>
-<h1>GILATAR GLOBAL 30.0</h1>
+<h1>GILATAR GLOBAL 31.0</h1>
 <div class="sub">YOUR PERSONAL DIGITAL WORLD • BLUE HOLOGRAM</div>
 </header>
 
@@ -139,6 +139,11 @@ a{color:var(--cyan);overflow-wrap:anywhere}
 <div class="tile"><h3>Psychology Academy</h3><p>માનવ વર્તન અને માનસિક પ્રક્રિયાઓનો અભ્યાસ.</p></div>
 <div class="tile"><h3>Personal Growth</h3><p>સમય વ્યવસ્થાપન, લક્ષ્ય અને સારી આદતો.</p></div>
 </div>
+<div class="tile">
+<h3>📈 Course Progress • 31.0</h3>
+<p id="courseProgressText">તમારા પાઠ પૂર્ણ કરો અને તમારી પ્રગતિ જુઓ.</p>
+</div>
+<div id="lessonCatalog" class="grid"></div>
 </section>
 
 <section class="panel" id="computer">
@@ -225,7 +230,7 @@ a{color:var(--cyan);overflow-wrap:anywhere}
 <div id="backupMessage" class="output"></div>
 </section>
 
-<footer>GILATAR GLOBAL 30.0 • BLUE HOLOGRAM<br>Guest Mode • No Registration</footer>
+<footer>GILATAR GLOBAL 31.0 • BLUE HOLOGRAM<br>Guest Mode • No Registration</footer>
 </div>
 
 <script>
@@ -467,7 +472,7 @@ async function doSearch(){
 }
 
 function downloadBackup(){
- const data={app:"GILATAR",version:"30.0",created:new Date().toISOString(),data:{}};
+ const data={app:"GILATAR",version:"31.0",created:new Date().toISOString(),data:{}};
  Object.values(KEYS).forEach(k=>data.data[k]=read(k,[]));
  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
  const url=URL.createObjectURL(blob);
@@ -492,9 +497,72 @@ async function restoreBackup(){
  }catch(e){document.getElementById("backupMessage").textContent="Restore error: "+e.message}
 }
 
+
+const COURSE_LESSONS = [
+ {course:"English", items:[
+  "Alphabet, sounds and pronunciation",
+  "Everyday vocabulary with Gujarati meaning",
+  "Basic sentence structure",
+  "Present, past and future tense",
+  "Questions and answers",
+  "Daily conversation practice",
+  "Reading and writing practice"
+ ]},
+ {course:"Computer", items:[
+  "Computer parts: hardware and software",
+  "Windows desktop, Start menu and settings",
+  "Files, folders, copy, move and delete",
+  "Typing, keyboard shortcuts and practice",
+  "Internet, browser and safe searching",
+  "Email basics and digital communication",
+  "HTML, CSS and beginner coding concepts"
+ ]},
+ {course:"Psychology", items:[
+  "Meaning, goals and branches of Psychology",
+  "Research methods and observation",
+  "Brain, nervous system and behaviour",
+  "Learning, memory and forgetting",
+  "Thinking, intelligence and problem solving",
+  "Emotions, motivation and personality",
+  "Social behaviour and communication"
+ ]}
+];
+function getLessonProgress(){
+ const value=read(KEYS.lessonProgress,{});
+ return value && typeof value==="object" && !Array.isArray(value) ? value : {};
+}
+function toggleLesson(key, checked){
+ const progress=getLessonProgress();
+ progress[key]=!!checked;
+ write(KEYS.lessonProgress,progress);
+ renderLessons();
+}
+function renderLessons(){
+ const progress=getLessonProgress();
+ const host=document.getElementById("lessonCatalog");
+ if(!host)return;
+ let total=0, done=0;
+ host.innerHTML=COURSE_LESSONS.map((course,ci)=>{
+   const rows=course.items.map((lesson,li)=>{
+     const key=ci+"_"+li;
+     total++;
+     if(progress[key])done++;
+     return `<label class="item" style="display:flex;gap:10px;align-items:flex-start">
+       <input style="width:auto;margin-top:4px" type="checkbox" ${progress[key]?"checked":""}
+       onchange="toggleLesson('${key}',this.checked)">
+       <span><strong>${esc(lesson)}</strong><p>${progress[key]?"Completed":"Not completed yet"}</p></span>
+     </label>`;
+   }).join("");
+   return `<div class="tile"><h3>${esc(course.course)} • Lessons</h3>${rows}</div>`;
+ }).join("");
+ const pct=total?Math.round(done/total*100):0;
+ const target=document.getElementById("courseProgressText");
+ if(target)target.textContent=`Completed ${done} of ${total} lessons (${pct}%).`;
+}
+
 function renderAll(){
  renderTasks();renderGoals();renderMemories();renderLibrary();
- renderReflections();renderChat();updateProgress();updateWelcome();
+ renderReflections();renderChat();updateProgress();updateWelcome();renderLessons();
 }
 renderAll();
 checkHealth();
