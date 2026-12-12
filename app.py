@@ -23,7 +23,7 @@ except ImportError:
 
 
 # ==================================================
-# GILATAR GLOBAL 34.0
+# GILATAR GLOBAL 35.0
 # ==================================================
 
 load_dotenv()
@@ -32,7 +32,7 @@ BASE_DIR = Path(__file__).resolve().parent
 INSTANCE_DIR = BASE_DIR / "instance"
 INSTANCE_DIR.mkdir(exist_ok=True)
 
-APP_VERSION = "34.0"
+APP_VERSION = "35.0"
 
 GEMINI_API_KEY = (
     os.getenv("GEMINI_API_KEY")
@@ -111,12 +111,17 @@ GREETING AND CONVERSATION:
   namste, or નમસ્તે, reply with one short greeting and ask how you can help.
 - Do not bring up an earlier lesson or previous topic in a simple greeting.
 - Treat a clearly new question as a new topic; do not force the previous topic.
-- Use recent chat only when it is clearly relevant to the current question.
+- Use recent chat only when the current message clearly continues that topic
+  (for example: "continue", "explain the next part", "હા, આગળ", or a clear reference).
+- A short greeting, a new question, or a different subject starts a fresh interaction.
+- Never mention the previous lesson just because it appears in chat history.
 - Do not repeat a long welcome or a list of all learning subjects unnecessarily.
 
 FORMATTING:
 - Use clean Markdown when useful: headings, bold text, lists, and code.
-- Do not print escaped Markdown symbols such as \\* or \\# as visible text.
+- Use normal Markdown syntax, not escaped Markdown syntax.
+- Never show raw table separators or backslashes used to escape Markdown.
+- Use simple headings, bullets, numbered lists, and tables only when helpful.
 - Keep greetings short and ordinary answers concise unless detail is requested.
 
 LEARNING:
@@ -342,15 +347,35 @@ def is_retryable_gemini_error(error):
 
 def generate_gemini_answer(prompt):
     """
-    Fast response mode:
-    - Send one Gemini request without waiting through slow retry delays.
-    - A transient provider error is returned promptly to the frontend.
+    Balanced response mode:
+    - First attempt is immediate.
+    - Retry only transient server/network failures once.
+    - Do not retry quota, invalid-key, or model errors.
     """
-    logger.info("Gemini request started (fast response mode).")
-    return client.models.generate_content(
-        model=GEMINI_MODEL,
-        contents=prompt
-    )
+    retry_delays = (0.8,)
+    last_error = None
+
+    for attempt in range(len(retry_delays) + 1):
+        try:
+            logger.info(
+                "Gemini request started (attempt %s).",
+                attempt + 1
+            )
+            return client.models.generate_content(
+                model=GEMINI_MODEL,
+                contents=prompt
+            )
+        except Exception as error:
+            last_error = error
+            if attempt >= len(retry_delays) or not is_retryable_gemini_error(error):
+                raise
+            logger.warning(
+                "Temporary Gemini failure; retrying once (%s).",
+                type(error).__name__
+            )
+            time.sleep(retry_delays[attempt])
+
+    raise last_error
 
 
 # ==================================================
@@ -471,27 +496,41 @@ def ask_ai():
             + library_context
         )[:MAX_MEMORY_LENGTH]
 
-    # Fast, deterministic greeting replies: no Gemini request is needed.
+    # Smart greetings: answer locally without calling Gemini.
+    # Normalize common English/Gujarati transliterations and assistant mentions.
     greeting_text = question.strip().lower()
-    greeting_text = re.sub(r"[.!?,\s]+$", "", greeting_text)
-    greeting_text = re.sub(r"^[.!?,\s]+", "", greeting_text)
-    english_greetings = {"hi", "hello", "hey", "good morning", "good afternoon", "good evening"}
-    gujarati_greetings = {"namste", "namaste", "નમસ્તે", "kem cho", "kemcho"}
+    greeting_text = re.sub(r"[^a-z0-9\u0A80-\u0AFF\s]", " ", greeting_text)
+    greeting_text = re.sub(r"\s+", " ", greeting_text).strip()
 
-    if greeting_text in english_greetings:
+    greeting_aliases = {
+        "hi", "hii", "hiii", "hello", "helloo", "hey", "hey there",
+        "hi there", "good morning", "good afternoon", "good evening",
+        "namste", "namste gilatar", "nmaste", "nmaste gilatar",
+        "namaste", "namaste gilatar", "namsta", "namaskar", "namaskaar",
+        "નમસ્તે", "નમસ્તે gilatar", "નમસ્કાર",
+        "kem cho", "kem cho gilatar", "kemcho", "kemcho gilatar",
+        "કેમ છો", "કેમ છો gilatar"
+    }
+
+    if greeting_text in greeting_aliases:
+        is_gujarati = (
+            greeting_text.startswith(("nam", "નમ", "kem", "કેમ"))
+            or greeting_text in {"નમસ્તે", "નમસ્તે gilatar", "નમસ્કાર", "કેમ છો", "કેમ છો gilatar"}
+        )
+        if is_gujarati:
+            name_part = "" if display_name == "Guest" else f" {display_name}"
+            greeting_answer = (
+                f"નમસ્તે{name_part}! કેમ છો? આજે હું તમને શું શીખવામાં મદદ કરું?"
+            )
+        else:
+            name_part = "" if display_name == "Guest" else f" {display_name}"
+            greeting_answer = (
+                f"Hello{name_part}! How can I help you today?"
+            )
+
         return jsonify({
             "success": True,
-            "answer": f"Hello {display_name}! How can I help you today?",
-            "assistant": "GILATAR",
-            "user": display_name,
-            "version": APP_VERSION
-        })
-
-    if greeting_text in gujarati_greetings:
-        name_part = "" if display_name == "Guest" else f" {display_name}"
-        return jsonify({
-            "success": True,
-            "answer": f"નમસ્તે{name_part}! કેમ છો? આજે હું તમને શું શીખવામાં મદદ કરું?",
+            "answer": greeting_answer,
             "assistant": "GILATAR",
             "user": display_name,
             "version": APP_VERSION
@@ -782,7 +821,7 @@ def server_error(error):
 if __name__ == "__main__":
 
     print("=" * 52)
-    print("          GILATAR GLOBAL 34.0")
+    print("          GILATAR GLOBAL 35.0")
     print("        CLEAN MODERN • BLUE + PURPLE")
     print("=" * 52)
 
