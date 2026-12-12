@@ -4,33 +4,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#020817">
-<title>GILATAR GLOBAL 35.0</title>
+<meta name="theme-color" content="#080d1c">
+<title>GILATAR GLOBAL 35.1</title>
 
 <style>
 :root{
- --bg:#080d1c;--panel:#111a31;--panel2:#151f3b;--blue:#55b8ff;
- --purple:#a78bfa;--cyan:#8de3ff;--text:#f4f6ff;--muted:#aab6d1;
- --line:rgba(151,170,225,.18);--good:#54ddb0;--shadow:0 18px 48px rgba(0,0,0,.24);
+ --bg:#080d1c;
+ --panel:#111a31;
+ --blue:#55b8ff;
+ --purple:#a78bfa;
+ --cyan:#8de3ff;
+ --text:#f4f6ff;
+ --muted:#aab6d1;
+ --line:rgba(151,170,225,.18);
+ --good:#54ddb0;
+ --shadow:0 18px 48px rgba(0,0,0,.24);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
  margin:0;min-height:100vh;color:var(--text);
- background:radial-gradient(ellipse at 12% 0%,rgba(49,105,190,.22),transparent 34%),
- radial-gradient(ellipse at 90% 8%,rgba(130,78,210,.18),transparent 30%),var(--bg);
- font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.55
+ background:
+ radial-gradient(ellipse at 12% 0%,rgba(49,105,190,.22),transparent 34%),
+ radial-gradient(ellipse at 90% 8%,rgba(130,78,210,.18),transparent 30%),
+ var(--bg);
+ font-family:Inter,Segoe UI,Arial,sans-serif;
+ line-height:1.55
 }
 header{
  text-align:center;padding:30px 16px 26px;
  background:linear-gradient(120deg,rgba(16,34,70,.96),rgba(37,25,75,.9));
- border-bottom:1px solid var(--line);position:relative;overflow:hidden
+ border-bottom:1px solid var(--line);
+ position:relative;overflow:hidden
 }
-header:after{content:"";position:absolute;width:360px;height:160px;border:1px solid rgba(110,170,255,.12);
- border-radius:50%;left:50%;top:-115px;transform:translateX(-50%);box-shadow:0 0 70px rgba(94,120,255,.15)}
+header:after{
+ content:"";position:absolute;width:360px;height:160px;
+ border:1px solid rgba(110,170,255,.12);
+ border-radius:50%;left:50%;top:-115px;
+ transform:translateX(-50%);
+ box-shadow:0 0 70px rgba(94,120,255,.15)
+}
 .brand{color:var(--cyan);letter-spacing:6px;font-weight:800;font-size:13px}
 .online{color:var(--good);font-size:12px;margin:8px;letter-spacing:1.5px}
-h1{font-size:clamp(28px,5vw,42px);margin:5px;text-shadow:0 5px 30px rgba(85,184,255,.25)}
+h1{font-size:clamp(28px,5vw,42px);margin:5px}
 .sub{font-size:11px;color:var(--muted);letter-spacing:2px}
 .wrap{max-width:1200px;margin:auto;padding:18px}
 .hero,.panel{
@@ -39,685 +55,1372 @@ h1{font-size:clamp(28px,5vw,42px);margin:5px;text-shadow:0 5px 30px rgba(85,184,
  padding:22px;margin-bottom:18px;box-shadow:var(--shadow)
 }
 .hero{background:linear-gradient(115deg,rgba(25,57,105,.75),rgba(65,43,111,.48))}
-.hero h2,h2{color:#c6d8ff;margin-top:0}
+h2{color:#c6d8ff;margin-top:0}
 .muted{color:var(--muted)}
 nav{
  display:flex;gap:8px;overflow-x:auto;padding:12px 2px 16px;
- position:sticky;top:0;background:rgba(8,13,28,.92);backdrop-filter:blur(14px);
- z-index:5;scrollbar-width:thin
+ position:sticky;top:0;background:rgba(8,13,28,.94);
+ backdrop-filter:blur(14px);z-index:5
 }
 nav button,button{
  white-space:nowrap;border:1px solid var(--line);
  background:rgba(24,35,65,.92);color:var(--text);
  padding:10px 14px;border-radius:11px;cursor:pointer;
- transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease
+ transition:.2s
 }
-button:hover{transform:translateY(-2px);border-color:rgba(130,170,255,.55);box-shadow:0 8px 22px rgba(40,80,170,.18)}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
-nav button.active{background:linear-gradient(100deg,#245b9c,#6346a6);border-color:transparent}
-.panel{display:none;animation:fadeUp .28s ease}
+button:hover{transform:translateY(-2px);border-color:rgba(130,170,255,.55)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{
+ outline:2px solid var(--purple);outline-offset:2px
+}
+nav button.active{background:linear-gradient(100deg,#245b9c,#6346a6)}
+.panel{display:none;animation:fadeUp .25s ease}
 .panel.active{display:block}
-@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
+}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
 .tile,.item{
  background:linear-gradient(145deg,rgba(25,39,73,.95),rgba(18,28,53,.95));
- border:1px solid var(--line);padding:16px;border-radius:15px;margin:9px 0;
- transition:transform .2s ease,border-color .2s ease
+ border:1px solid var(--line);padding:16px;border-radius:15px;margin:9px 0
 }
-.tile:hover{transform:translateY(-3px);border-color:rgba(120,150,255,.4)}
 .tile h3,.item strong{color:#c7d5ff}
 .tile p,.item p{color:var(--muted);white-space:pre-wrap;line-height:1.6}
 label{display:block;color:var(--muted);margin:12px 0 6px}
 input,textarea{
- width:100%;padding:12px 13px;background:rgba(7,14,31,.9);color:var(--text);
- border:1px solid rgba(125,151,211,.28);border-radius:11px;font:inherit
+ width:100%;padding:12px 13px;background:rgba(7,14,31,.9);
+ color:var(--text);border:1px solid rgba(125,151,211,.28);
+ border-radius:11px;font:inherit
 }
 textarea{min-height:105px;resize:vertical}
-button.primary{background:linear-gradient(105deg,#247fc4,#7352c5);border:0;margin-top:10px}
-button.secondary{margin:4px}
-.output{
- white-space:pre-wrap;line-height:1.65;background:rgba(7,14,31,.8);
- border:1px solid var(--line);padding:14px;border-radius:12px;margin-top:12px
+button.primary{
+ background:linear-gradient(105deg,#247fc4,#7352c5);
+ border:0;margin-top:10px
 }
-.chatlog{max-height:400px;overflow:auto}
+button.secondary{margin:4px}
+button:disabled{opacity:.65;cursor:wait;transform:none}
+.output{
+ white-space:pre-wrap;line-height:1.65;
+ background:rgba(7,14,31,.8);border:1px solid var(--line);
+ padding:14px;border-radius:12px;margin-top:12px
+}
+.chatlog{max-height:480px;overflow:auto}
 .pill{
- display:inline-block;border:1px solid var(--line);padding:7px 11px;border-radius:25px;
- margin:5px;color:var(--muted);font-size:12px;background:rgba(8,15,32,.35)
+ display:inline-block;border:1px solid var(--line);
+ padding:7px 11px;border-radius:25px;margin:5px;
+ color:var(--muted);font-size:12px;background:rgba(8,15,32,.35)
 }
 footer{text-align:center;color:#8392b8;padding:28px 10px}
 a{color:var(--cyan);overflow-wrap:anywhere}
-input[type=checkbox]{accent-color:#8b78ed}
+input[type=checkbox]{accent-color:#8b78ed;width:auto}
 .item label{color:var(--text)}
-@media(max-width:650px){
- header{padding:24px 12px}.wrap{padding:11px}.hero,.panel{padding:15px;border-radius:15px}
- nav{margin:0 -2px}.grid{grid-template-columns:1fr}
-}
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;
- transition-duration:.01ms!important}
-}
-
-.chat-message h1,.chat-message h2,.chat-message h3,.output h1,.output h2,.output h3{margin:12px 0 6px;line-height:1.35}
+.chat-message h1,.chat-message h2,.chat-message h3,
+.output h1,.output h2,.output h3{margin:12px 0 6px;line-height:1.35}
 .chat-message p,.output p{margin:6px 0;white-space:normal}
 .chat-message ul,.output ul{margin:6px 0;padding-left:22px}
 .chat-message li,.output li{margin:4px 0}
-.chat-message code,.output code{padding:2px 5px;border-radius:5px;background:rgba(120,150,220,.16);font-family:Consolas,monospace}
-.chat-message blockquote,.output blockquote{margin:8px 0;padding:7px 12px;border-left:3px solid var(--blue);color:var(--muted)}
-.chat-message hr,.output hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+.chat-message code,.output code{
+ padding:2px 5px;border-radius:5px;
+ background:rgba(120,150,220,.16);font-family:Consolas,monospace
+}
+.chat-message blockquote,.output blockquote{
+ margin:8px 0;padding:7px 12px;
+ border-left:3px solid var(--blue);color:var(--muted)
+}
+.chat-message hr,.output hr{
+ border:0;border-top:1px solid var(--line);margin:10px 0
+}
 .chat-message ol,.output ol{margin:6px 0;padding-left:24px}
 .markdown-table-wrap{max-width:100%;overflow-x:auto;margin:10px 0}
-.chat-message table,.output table{border-collapse:collapse;width:100%;min-width:320px;font-size:14px}
-.chat-message th,.chat-message td,.output th,.output td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-.chat-message th,.output th{background:rgba(85,184,255,.12);color:#d9e7ff}
-
+.chat-message table,.output table{
+ border-collapse:collapse;width:100%;min-width:320px;font-size:14px
+}
+.chat-message th,.chat-message td,.output th,.output td{
+ border:1px solid var(--line);padding:8px 10px;
+ text-align:left;vertical-align:top
+}
+.chat-message th,.output th{
+ background:rgba(85,184,255,.12);color:#d9e7ff
+}
+.queue-note{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:650px){
+ header{padding:24px 12px}
+ .wrap{padding:11px}
+ .hero,.panel{padding:15px;border-radius:15px}
+ nav{margin:0 -2px}
+ .grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important
+ }
+}
 </style>
 </head>
 
 <body>
+
 <header>
-<div class="brand">GILATAR</div>
-<div class="online">● GLOBAL AI LEARNING HUB</div>
-<h1>GILATAR GLOBAL 35.0</h1>
-<div class="sub">YOUR PERSONAL DIGITAL WORLD • CLEAN MODERN</div>
+ <div class="brand">GILATAR</div>
+ <div class="online">● GLOBAL AI LEARNING HUB</div>
+ <h1>GILATAR GLOBAL 35.1</h1>
+ <div class="sub">YOUR PERSONAL DIGITAL WORLD • CLEAN MODERN</div>
 </header>
 
 <div class="wrap">
 
 <section class="hero">
-<h2>🌍 WELCOME TO GILATAR</h2>
-<p class="muted">AI • STUDY • COMPUTER • ENGLISH • PSYCHOLOGY • GROWTH</p>
-<p>એક જ સ્થળે શીખો, પ્રશ્નો પૂછો અને નવી કુશળતાઓ વિકસાવો.</p>
+ <h2>🌍 WELCOME TO GILATAR</h2>
+ <p class="muted">AI • STUDY • COMPUTER • ENGLISH • PSYCHOLOGY • GROWTH</p>
+ <p>એક જ સ્થળે શીખો, પ્રશ્નો પૂછો અને નવી કુશળતાઓ વિકસાવો.</p>
 
-<label>Your Display Name / તમારું નામ</label>
-<input id="displayName" maxlength="40" placeholder="તમારું નામ લખો">
-<button class="primary" onclick="saveName()">Save Name</button>
+ <label>Your Display Name / તમારું નામ</label>
+ <input id="displayName" maxlength="40" placeholder="તમારું નામ લખો">
+ <button class="primary" onclick="saveName()">Save Name</button>
 
-<div id="welcomeText" class="output">Welcome to GILATAR!</div>
-<div>
-<span class="pill" id="aiStatus">AI checking...</span>
-<span class="pill" id="searchStatus">Search checking...</span>
-<span class="pill">Guest Mode • No Login</span>
-</div>
+ <div id="welcomeText" class="output">Welcome to GILATAR!</div>
+ <div>
+  <span class="pill" id="aiStatus">AI checking...</span>
+  <span class="pill" id="searchStatus">Search checking...</span>
+  <span class="pill">Guest Mode • No Login</span>
+ </div>
 </section>
 
 <nav>
-<button class="active" data-tab="home">⌂ Home</button>
-<button data-tab="ai">🧠 AI Teacher</button>
-<button data-tab="study">📘 Study</button>
-<button data-tab="courses">🎓 Courses</button>
-<button data-tab="computer">💻 Computer</button>
-<button data-tab="english">🔤 English</button>
-<button data-tab="psychology">🧠 Psychology</button>
-<button data-tab="growth">🌱 Growth</button>
-<button data-tab="memory">💾 Memory</button>
-<button data-tab="library">📚 Library</button>
-<button data-tab="search">🌐 Search</button>
-<button data-tab="backup">📦 Backup</button>
+ <button class="active" data-tab="home">⌂ Home</button>
+ <button data-tab="ai">🧠 AI Teacher</button>
+ <button data-tab="study">📘 Study</button>
+ <button data-tab="courses">🎓 Courses</button>
+ <button data-tab="computer">💻 Computer</button>
+ <button data-tab="english">🔤 English</button>
+ <button data-tab="psychology">🧠 Psychology</button>
+ <button data-tab="growth">🌱 Growth</button>
+ <button data-tab="memory">💾 Memory</button>
+ <button data-tab="library">📚 Library</button>
+ <button data-tab="search">🌐 Search</button>
+ <button data-tab="backup">📦 Backup</button>
 </nav>
 
 <section class="panel active" id="home">
-<h2>⌂ GILATAR Home</h2>
-<div class="grid">
-<div class="tile"><h3>AI Teacher</h3><p>તમારા પ્રશ્નોના જવાબ મેળવો.</p><button class="secondary" onclick="showTab('ai')">Open AI</button></div>
-<div class="tile"><h3>Study Planner</h3><p>અભ્યાસનાં કાર્યો ગોઠવો.</p><button class="secondary" onclick="showTab('study')">Open Study</button></div>
-<div class="tile"><h3>Knowledge Library</h3><p>તમારી નોંધો સાચવો.</p><button class="secondary" onclick="showTab('library')">Open Library</button></div>
-<div class="tile"><h3>Learning Progress</h3><p id="progressText">Start learning.</p></div>
-</div>
-<div class="output">AI Identity: મારું નામ GILATAR છે. હું તમારો AI Assistant છું.</div>
+ <h2>⌂ GILATAR Home</h2>
+ <div class="grid">
+  <div class="tile">
+   <h3>AI Teacher</h3>
+   <p>તમારા પ્રશ્નોના જવાબ મેળવો.</p>
+   <button class="secondary" onclick="showTab('ai')">Open AI</button>
+  </div>
+  <div class="tile">
+   <h3>Study Planner</h3>
+   <p>અભ્યાસનાં કાર્યો ગોઠવો.</p>
+   <button class="secondary" onclick="showTab('study')">Open Study</button>
+  </div>
+  <div class="tile">
+   <h3>Knowledge Library</h3>
+   <p>તમારી નોંધો સાચવો.</p>
+   <button class="secondary" onclick="showTab('library')">Open Library</button>
+  </div>
+  <div class="tile">
+   <h3>Learning Progress</h3>
+   <p id="progressText">Start learning.</p>
+  </div>
+ </div>
+ <div class="output">AI Identity: મારું નામ GILATAR છે. હું તમારો AI Assistant છું.</div>
 </section>
 
 <section class="panel" id="ai">
-<h2>🧠 GILATAR AI Teacher</h2>
-<p class="muted">ગુજરાતી, Gujarati transliteration અથવા Englishમાં પ્રશ્ન પૂછો. સામાન્ય પ્રશ્નો માટે Fast Response Mode ચાલુ છે.</p>
-<div id="chatLog" class="chatlog"></div>
-<label>Your Question</label>
-<textarea id="question" placeholder="તમારો પ્રશ્ન અહીં લખો..."></textarea>
-<button class="primary" onclick="askAI()">Ask GILATAR</button>
-<button class="secondary" onclick="clearChat()">Clear Chat</button>
+ <h2>🧠 GILATAR AI Teacher</h2>
+ <p class="muted">
+  ગુજરાતી, Gujarati transliteration અથવા Englishમાં પ્રશ્ન પૂછો.
+  સામાન્ય પ્રશ્નો માટે Fast Response Mode ચાલુ છે.
+ </p>
+ <div id="chatLog" class="chatlog"></div>
+ <label>Your Question</label>
+ <textarea id="question" placeholder="તમારો પ્રશ્ન અહીં લખો..."
+  onkeydown="handleQuestionKey(event)"></textarea>
+ <button class="primary" id="askButton" onclick="askAI()">Ask GILATAR</button>
+ <button class="secondary" onclick="clearChat()">Clear Chat</button>
+ <div id="queueStatus" class="queue-note">
+  તમે એકથી વધુ પ્રશ્નો મોકલી શકો છો. જવાબ ક્રમ પ્રમાણે આવશે.
+ </div>
 </section>
 
 <section class="panel" id="study">
-<h2>📘 Study Planner</h2>
-<label>આજનું કામ</label>
-<input id="taskInput" placeholder="આજનું અભ્યાસનું કામ">
-<button class="primary" onclick="addTask()">Add Task</button>
-<div id="taskList"></div>
+ <h2>📘 Study Planner</h2>
+ <label>આજનું કામ</label>
+ <input id="taskInput" placeholder="આજનું અભ્યાસનું કામ">
+ <button class="primary" onclick="addTask()">Add Task</button>
+ <div id="taskList"></div>
 </section>
 
 <section class="panel" id="courses">
-<h2>🎓 Learning Academy</h2>
-<div class="grid">
-<div class="tile"><h3>Computer Academy</h3><p>Computer Basics, Windows, Files, Internet અને Coding.</p></div>
-<div class="tile"><h3>English Academy</h3><p>Vocabulary, Pronunciation, Grammar અને Speaking.</p></div>
-<div class="tile"><h3>Psychology Academy</h3><p>માનવ વર્તન અને માનસિક પ્રક્રિયાઓનો અભ્યાસ.</p></div>
-<div class="tile"><h3>Personal Growth</h3><p>સમય વ્યવસ્થાપન, લક્ષ્ય અને સારી આદતો.</p></div>
-</div>
-<div class="tile">
-<h3>📈 Course Progress • 35.0</h3>
-<p id="courseProgressText">તમારા પાઠ પૂર્ણ કરો અને તમારી પ્રગતિ જુઓ.</p>
-</div>
-<div id="lessonCatalog" class="grid"></div>
+ <h2>🎓 Learning Academy</h2>
+ <div class="grid">
+  <div class="tile">
+   <h3>Computer Academy</h3>
+   <p>Computer Basics, Windows, Files, Internet અને Coding.</p>
+  </div>
+  <div class="tile">
+   <h3>English Academy</h3>
+   <p>Vocabulary, Pronunciation, Grammar અને Speaking.</p>
+  </div>
+  <div class="tile">
+   <h3>Psychology Academy</h3>
+   <p>માનવ વર્તન અને માનસિક પ્રક્રિયાઓનો અભ્યાસ.</p>
+  </div>
+  <div class="tile">
+   <h3>Personal Growth</h3>
+   <p>સમય વ્યવસ્થાપન, લક્ષ્ય અને સારી આદતો.</p>
+  </div>
+ </div>
+ <div class="tile">
+  <h3>📈 Course Progress • 35.1</h3>
+  <p id="courseProgressText">તમારા પાઠ પૂર્ણ કરો અને તમારી પ્રગતિ જુઓ.</p>
+ </div>
+ <div id="lessonCatalog" class="grid"></div>
 </section>
 
 <section class="panel" id="computer">
-<h2>💻 Computer Academy</h2>
-<div class="grid">
-<div class="tile"><h3>Hardware</h3><p>Computerના સ્પર્શી શકાય એવા ભાગો. ઉદાહરણ: Keyboard, Mouse, Monitor.</p></div>
-<div class="tile"><h3>Software</h3><p>Computer programs. ઉદાહરણ: Windows અને Browser.</p></div>
-<div class="tile"><h3>Files & Folders</h3><p>Fileમાં માહિતી હોય છે. Folder ફાઇલો ગોઠવે છે.</p></div>
-<div class="tile"><h3>Internet</h3><p>દુનિયાભરના કમ્પ્યુટરને જોડતું Network.</p></div>
-</div>
+ <h2>💻 Computer Academy</h2>
+ <div class="grid">
+  <div class="tile">
+   <h3>Hardware</h3>
+   <p>Computerના સ્પર્શી શકાય એવા ભાગો. ઉદાહરણ: Keyboard, Mouse, Monitor.</p>
+  </div>
+  <div class="tile">
+   <h3>Software</h3>
+   <p>Computer programs. ઉદાહરણ: Windows અને Browser.</p>
+  </div>
+  <div class="tile">
+   <h3>Files & Folders</h3>
+   <p>Fileમાં માહિતી હોય છે. Folder ફાઇલો ગોઠવે છે.</p>
+  </div>
+  <div class="tile">
+   <h3>Internet</h3>
+   <p>દુનિયાભરના કમ્પ્યુટરને જોડતું Network.</p>
+  </div>
+ </div>
 </section>
 
 <section class="panel" id="english">
-<h2>🔤 English Academy</h2>
-<div class="grid">
-<div class="tile"><h3>Hello</h3><p>ઉચ્ચાર: હેલો<br>અર્થ: નમસ્તે</p></div>
-<div class="tile"><h3>Thank you</h3><p>ઉચ્ચાર: થેન્ક યુ<br>અર્થ: આભાર</p></div>
-<div class="tile"><h3>Please</h3><p>ઉચ્ચાર: પ્લીઝ<br>અર્થ: કૃપા કરીને</p></div>
-<div class="tile"><h3>Learn</h3><p>ઉચ્ચાર: લર્ન<br>અર્થ: શીખવું</p></div>
-</div>
-<label>Practice Sentence</label>
-<input id="englishInput" placeholder="I am learning English.">
-<button class="primary" onclick="checkEnglish()">Check</button>
-<div id="englishOutput" class="output"></div>
+ <h2>🔤 English Academy</h2>
+ <div class="grid">
+  <div class="tile">
+   <h3>Hello</h3>
+   <p>ઉચ્ચાર: હેલો<br>અર્થ: નમસ્તે</p>
+  </div>
+  <div class="tile">
+   <h3>Thank you</h3>
+   <p>ઉચ્ચાર: થેન્ક યુ<br>અર્થ: આભાર</p>
+  </div>
+  <div class="tile">
+   <h3>Please</h3>
+   <p>ઉચ્ચાર: પ્લીઝ<br>અર્થ: કૃપા કરીને</p>
+  </div>
+  <div class="tile">
+   <h3>Learn</h3>
+   <p>ઉચ્ચાર: લર્ન<br>અર્થ: શીખવું</p>
+  </div>
+ </div>
+ <label>Practice Sentence</label>
+ <input id="englishInput" placeholder="I am learning English.">
+ <button class="primary" onclick="checkEnglish()">Check</button>
+ <div id="englishOutput" class="output"></div>
 </section>
 
 <section class="panel" id="psychology">
-<h2>🧠 Psychology Academy</h2>
-<div class="grid">
-<div class="tile"><h3>Psychology</h3><p>મનોવિજ્ઞાન માનવ વર્તન અને માનસિક પ્રક્રિયાઓનો વૈજ્ઞાનિક અભ્યાસ છે.</p></div>
-<div class="tile"><h3>Memory</h3><p>માહિતી શીખવી, સંગ્રહવી અને યાદ કરવી.</p></div>
-<div class="tile"><h3>Emotion</h3><p>લાગણીઓ આપણા અનુભવો પ્રત્યેની માનસિક પ્રતિક્રિયાઓ છે.</p></div>
-<div class="tile"><h3>Learning</h3><p>અભ્યાસ અને અનુભવથી જ્ઞાન અથવા કુશળતામાં ફેરફાર થાય છે.</p></div>
-</div>
-<p class="muted">આ વિભાગ શૈક્ષણિક માહિતી માટે છે; વ્યક્તિગત નિદાન કે સારવાર નથી.</p>
+ <h2>🧠 Psychology Academy</h2>
+ <div class="grid">
+  <div class="tile">
+   <h3>Psychology</h3>
+   <p>મનોવિજ્ઞાન માનવ વર્તન અને માનસિક પ્રક્રિયાઓનો વૈજ્ઞાનિક અભ્યાસ છે.</p>
+  </div>
+  <div class="tile">
+   <h3>Memory</h3>
+   <p>માહિતી શીખવી, સંગ્રહવી અને યાદ કરવી.</p>
+  </div>
+  <div class="tile">
+   <h3>Emotion</h3>
+   <p>લાગણીઓ આપણા અનુભવો પ્રત્યેની માનસિક પ્રતિક્રિયાઓ છે.</p>
+  </div>
+  <div class="tile">
+   <h3>Learning</h3>
+   <p>અભ્યાસ અને અનુભવથી જ્ઞાન અથવા કુશળતામાં ફેરફાર થાય છે.</p>
+  </div>
+ </div>
+ <p class="muted">આ વિભાગ શૈક્ષણિક માહિતી માટે છે; વ્યક્તિગત નિદાન કે સારવાર નથી.</p>
 </section>
 
 <section class="panel" id="growth">
-<h2>🌱 Personal Growth</h2>
-<label>આજનું નાનું લક્ષ્ય</label>
-<input id="goalInput" placeholder="આજનું લક્ષ્ય">
-<button class="primary" onclick="addGoal()">Save Goal</button>
-<div id="goalList"></div>
-<label>આજે મેં શું શીખ્યું?</label>
-<textarea id="reflection"></textarea>
-<button class="primary" onclick="saveReflection()">Save Reflection</button>
-<div id="reflectionList"></div>
+ <h2>🌱 Personal Growth</h2>
+ <label>આજનું નાનું લક્ષ્ય</label>
+ <input id="goalInput" placeholder="આજનું લક્ષ્ય">
+ <button class="primary" onclick="addGoal()">Save Goal</button>
+ <div id="goalList"></div>
+ <label>આજે મેં શું શીખ્યું?</label>
+ <textarea id="reflection"></textarea>
+ <button class="primary" onclick="saveReflection()">Save Reflection</button>
+ <div id="reflectionList"></div>
 </section>
 
 <section class="panel" id="memory">
-<h2>💾 Smart Memory</h2>
-<p class="muted">Memory આ Browserમાં જ સાચવાશે. Password, API Key અથવા OTP સાચવશો નહીં.</p>
-<label>Memory</label>
-<textarea id="memoryInput"></textarea>
-<button class="primary" onclick="addMemory()">Save Memory</button>
-<div id="memoryList"></div>
+ <h2>💾 Smart Memory</h2>
+ <p class="muted">
+  Memory આ Browserમાં જ સાચવાશે. Password, API Key અથવા OTP સાચવશો નહીં.
+ </p>
+ <label>Memory</label>
+ <textarea id="memoryInput"></textarea>
+ <button class="primary" onclick="addMemory()">Save Memory</button>
+ <div id="memoryList"></div>
 </section>
 
 <section class="panel" id="library">
-<h2>📚 Knowledge Library</h2>
-<label>Title</label>
-<input id="libTitle" placeholder="નોંધનું નામ">
-<label>Note</label>
-<textarea id="libBody" placeholder="તમારી નોંધ અહીં લખો..."></textarea>
-<button class="primary" onclick="addLibrary()">Save to Library</button>
-<div id="libraryList"></div>
+ <h2>📚 Knowledge Library</h2>
+ <label>Title</label>
+ <input id="libTitle" placeholder="નોંધનું નામ">
+ <label>Note</label>
+ <textarea id="libBody" placeholder="તમારી નોંધ અહીં લખો..."></textarea>
+ <button class="primary" onclick="addLibrary()">Save to Library</button>
+ <div id="libraryList"></div>
 </section>
 
 <section class="panel" id="search">
-<h2>🌐 Internet Search</h2>
-<label>શું શોધવું છે?</label>
-<input id="searchQuery" placeholder="Search topic...">
-<button class="primary" onclick="doSearch()">Search Internet</button>
-<div id="searchResults"></div>
+ <h2>🌐 Internet Search</h2>
+ <label>શું શોધવું છે?</label>
+ <input id="searchQuery" placeholder="Search topic...">
+ <button class="primary" onclick="doSearch()">Search Internet</button>
+ <div id="searchResults"></div>
 </section>
 
 <section class="panel" id="backup">
-<h2>📦 Backup & Restore</h2>
-<p class="muted">તમારા Browserના Memory, Library, Chat અને Study Tasksનો Backup બનાવો.</p>
-<button class="primary" onclick="downloadBackup()">Download Backup</button>
-<label>Restore JSON Backup</label>
-<input type="file" id="restoreFile" accept=".json,application/json">
-<button class="secondary" onclick="restoreBackup()">Restore Backup</button>
-<div id="backupMessage" class="output"></div>
+ <h2>📦 Backup & Restore</h2>
+ <p class="muted">
+  તમારા Browserના Memory, Library, Chat અને Study Tasksનો Backup બનાવો.
+ </p>
+ <button class="primary" onclick="downloadBackup()">Download Backup</button>
+ <label>Restore JSON Backup</label>
+ <input type="file" id="restoreFile" accept=".json,application/json">
+ <button class="secondary" onclick="restoreBackup()">Restore Backup</button>
+ <div id="backupMessage" class="output"></div>
 </section>
 
-<footer>GILATAR GLOBAL 35.0 • BLUE + PURPLE<br>Guest Mode • No Registration</footer>
+<footer>
+ GILATAR GLOBAL 35.1 • BLUE + PURPLE<br>
+ Guest Mode • No Registration
+</footer>
+
 </div>
 
 <script>
 "use strict";
 
-const KEYS={
- memory:"gilatar22_memories",
- library:"gilatar22_library",
- chat:"gilatar22_chat",
- name:"gilatar22_display_name",
- progress:"gilatar23_learning_progress",
- tasks:"gilatar24_tasks",
- goals:"gilatar24_goals",
- habits:"gilatar24_habits",
- vault:"gilatar24_vault",
- challenges:"gilatar25_challenges",
- courses:"gilatar25_courses",
- reflection:"gilatar25_reflections",
- lessonProgress:"gilatar31_lesson_progress"
+
+/* ==================================================
+   EXISTING STORAGE KEYS
+   Do not rename these keys. They preserve old data.
+================================================== */
+
+const KEYS = {
+ memory: "gilatar22_memories",
+ library: "gilatar22_library",
+ chat: "gilatar22_chat",
+ name: "gilatar22_display_name",
+ progress: "gilatar23_learning_progress",
+ tasks: "gilatar24_tasks",
+ goals: "gilatar24_goals",
+ habits: "gilatar24_habits",
+ vault: "gilatar24_vault",
+ challenges: "gilatar25_challenges",
+ courses: "gilatar25_courses",
+ reflection: "gilatar25_reflections",
+ lessonProgress: "gilatar31_lesson_progress"
 };
 
-const read=(k,d=[])=>{
- try{
-  const raw=localStorage.getItem(k);
-  return raw===null?d:(JSON.parse(raw)??d);
- }catch(error){console.warn("GILATAR storage read:",k,error);return d}
+const read = (key, fallback = []) => {
+ try {
+  const raw = localStorage.getItem(key);
+  return raw === null ? fallback : (JSON.parse(raw) ?? fallback);
+ } catch (error) {
+  console.warn("GILATAR storage read:", key, error);
+  return fallback;
+ }
 };
-const write=(k,v)=>{
- try{localStorage.setItem(k,JSON.stringify(v));return true}
- catch(error){console.error("GILATAR storage write:",k,error);alert("Browser storageમાં જગ્યા નથી અથવા access મળતો નથી. Backup લો અને ફરી પ્રયાસ કરો.");return false}
+
+const write = (key, value) => {
+ try {
+  localStorage.setItem(key, JSON.stringify(value));
+  return true;
+ } catch (error) {
+  console.error("GILATAR storage write:", key, error);
+  alert("Browser storageમાં જગ્યા નથી અથવા access મળતો નથી. Backup લો અને ફરી પ્રયાસ કરો.");
+  return false;
+ }
 };
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
 
-// Render a small safe Markdown subset for AI answers and chat history.
-// All source text is HTML-escaped before formatting.
-function renderMarkdown(value){
- const source=String(value??"")
-  .replace(/\r\n?/g,"\n")
-  // Gemini occasionally escapes Markdown punctuation; normalize it before parsing.
-  .replace(/\\([#|*_+\->.])/g,"$1");
- const lines=source.split("\n");
- const output=[];
- let listType=null;
+const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+ "&": "&amp;",
+ "<": "&lt;",
+ ">": "&gt;",
+ '"': "&quot;",
+ "'": "&#39;"
+}[char]));
 
- const inline=s=>esc(s)
-  .replace(/`([^`]+)`/g,"<code>$1</code>")
-  .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
-  .replace(/\*(.+?)\*/g,"<em>$1</em>")
-  .replace(/__(.+?)__/g,"<strong>$1</strong>")
-  .replace(/_(.+?)_/g,"<em>$1</em>");
 
- const closeList=()=>{
-  if(listType){output.push(listType==="ol"?"</ol>":"</ul>");listType=null;}
+/* ==================================================
+   MARKDOWN RENDERER
+================================================== */
+
+function renderMarkdown(value) {
+ const source = String(value ?? "")
+  .replace(/\r\n?/g, "\n")
+  .replace(/\\([#|*_+\->.])/g, "$1");
+
+ const lines = source.split("\n");
+ const output = [];
+ let listType = null;
+
+ const inline = value => esc(value)
+  .replace(/`([^`]+)`/g, "<code>$1</code>")
+  .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+  .replace(/\*(.+?)\*/g, "<em>$1</em>")
+  .replace(/__(.+?)__/g, "<strong>$1</strong>")
+  .replace(/_(.+?)_/g, "<em>$1</em>");
+
+ const closeList = () => {
+  if (listType) {
+   output.push(listType === "ol" ? "</ol>" : "</ul>");
+   listType = null;
+  }
  };
- const cells=line=>{
-  let value=line.trim();
-  if(value.startsWith("|"))value=value.slice(1);
-  if(value.endsWith("|"))value=value.slice(0,-1);
-  return value.split("|").map(x=>x.trim());
- };
- const isTableRule=line=>{
-  const parts=cells(line);
-  return parts.length>0 && parts.every(x=>/^:?-{3,}:?$/.test(x));
+
+ const cells = line => {
+  let value = line.trim();
+  if (value.startsWith("|")) value = value.slice(1);
+  if (value.endsWith("|")) value = value.slice(0, -1);
+  return value.split("|").map(cell => cell.trim());
  };
 
- for(let i=0;i<lines.length;i++){
-  const line=lines[i].trimEnd();
-  if(!line.trim()){closeList();continue;}
+ const isTableRule = line => {
+  const parts = cells(line);
+  return parts.length > 0 &&
+   parts.every(cell => /^:?-{3,}:?$/.test(cell));
+ };
 
-  if(i+1<lines.length && line.includes("|") && isTableRule(lines[i+1])){
+ for (let i = 0; i < lines.length; i++) {
+  const line = lines[i].trimEnd();
+
+  if (!line.trim()) {
    closeList();
-   const headers=cells(line);
+   continue;
+  }
+
+  // Markdown table
+  if (
+   i + 1 < lines.length &&
+   line.includes("|") &&
+   isTableRule(lines[i + 1])
+  ) {
+   closeList();
+
+   const headers = cells(line);
    i++;
-   const rows=[];
-   while(i+1<lines.length && lines[i+1].includes("|") && lines[i+1].trim()){
+
+   const rows = [];
+
+   while (
+    i + 1 < lines.length &&
+    lines[i + 1].includes("|") &&
+    lines[i + 1].trim()
+   ) {
     i++;
     rows.push(cells(lines[i]));
    }
-   output.push("<div class=\"markdown-table-wrap\"><table><thead><tr>"+
-    headers.map(cell=>`<th>${inline(cell)}</th>`).join("")+
-    "</tr></thead><tbody>"+
-    rows.map(row=>"<tr>"+headers.map((_,j)=>`<td>${inline(row[j]??"")}</td>`).join("")+"</tr>").join("")+
-    "</tbody></table></div>");
+
+   output.push(
+    '<div class="markdown-table-wrap"><table><thead><tr>' +
+    headers.map(cell => `<th>${inline(cell)}</th>`).join("") +
+    "</tr></thead><tbody>" +
+    rows.map(row =>
+     "<tr>" +
+     headers.map((_, index) =>
+      `<td>${inline(row[index] ?? "")}</td>`
+     ).join("") +
+     "</tr>"
+    ).join("") +
+    "</tbody></table></div>"
+   );
+
    continue;
   }
 
-  if(/^\s*---+\s*$/.test(line)){closeList();output.push("<hr>");continue;}
-
-  const heading=line.match(/^\s*(#{1,6})\s+(.+)$/);
-  if(heading){
+  if (/^\s*---+\s*$/.test(line)) {
    closeList();
-   const level=Math.min(heading[1].length,3);
-   output.push(`<h${level}>${inline(heading[2])}</h${level}>`);
+   output.push("<hr>");
    continue;
   }
 
-  const bullet=line.match(/^\s*[-*+]\s+(.+)$/);
-  const numbered=line.match(/^\s*\d+[.)]\s+(.+)$/);
-  if(bullet||numbered){
-   const nextType=numbered?"ol":"ul";
-   if(listType!==nextType){closeList();output.push(nextType==="ol"?"<ol>":"<ul>");listType=nextType;}
-   output.push(`<li>${inline((bullet||numbered)[1])}</li>`);
+  const heading = line.match(/^\s*(#{1,6})\s+(.+)$/);
+
+  if (heading) {
+   closeList();
+   const level = Math.min(heading[1].length, 3);
+   output.push(
+    `<h${level}>${inline(heading[2])}</h${level}>`
+   );
+   continue;
+  }
+
+  const bullet = line.match(/^\s*[-*+]\s+(.+)$/);
+  const numbered = line.match(/^\s*\d+[.)]\s+(.+)$/);
+
+  if (bullet || numbered) {
+   const nextType = numbered ? "ol" : "ul";
+
+   if (listType !== nextType) {
+    closeList();
+    output.push(nextType === "ol" ? "<ol>" : "<ul>");
+    listType = nextType;
+   }
+
+   output.push(
+    `<li>${inline((bullet || numbered)[1])}</li>`
+   );
    continue;
   }
 
   closeList();
-  const quote=line.match(/^\s*&gt;\s?(.*)$/);
-  if(quote){output.push(`<blockquote>${inline(quote[1])}</blockquote>`);continue;}
+
+  const quote = line.match(/^\s*>\s?(.*)$/);
+
+  if (quote) {
+   output.push(`<blockquote>${inline(quote[1])}</blockquote>`);
+   continue;
+  }
+
   output.push(`<p>${inline(line)}</p>`);
  }
+
  closeList();
  return output.join("");
 }
 
-function showTab(id){
- document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
-}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 
-function currentName(){
- return (localStorage.getItem(KEYS.name)||"Guest").trim().slice(0,40)||"Guest";
+/* ==================================================
+   NAVIGATION
+================================================== */
+
+function showTab(id) {
+ document.querySelectorAll(".panel").forEach(panel => {
+  panel.classList.toggle("active", panel.id === id);
+ });
+
+ document.querySelectorAll("nav button").forEach(button => {
+  button.classList.toggle("active", button.dataset.tab === id);
+ });
 }
-function saveName(){
- const v=document.getElementById("displayName").value.trim().slice(0,40);
- if(!v){alert("તમારું નામ લખો.");return}
- localStorage.setItem(KEYS.name,v);
+
+document.querySelectorAll("nav button").forEach(button => {
+ button.onclick = () => showTab(button.dataset.tab);
+});
+
+
+/* ==================================================
+   USER NAME
+================================================== */
+
+function currentName() {
+ return (
+  localStorage.getItem(KEYS.name) || "Guest"
+ ).trim().slice(0, 40) || "Guest";
+}
+
+function saveName() {
+ const value = document
+  .getElementById("displayName")
+  .value.trim()
+  .slice(0, 40);
+
+ if (!value) {
+  alert("તમારું નામ લખો.");
+  return;
+ }
+
+ localStorage.setItem(KEYS.name, value);
  updateWelcome();
 }
-function updateWelcome(){
- const n=currentName();
- document.getElementById("displayName").value=n==="Guest"?"":n;
- document.getElementById("welcomeText").textContent="નમસ્તે "+n+"! GILATAR તમારા અભ્યાસ અને નવી કુશળતાઓ શીખવામાં મદદ કરવા તૈયાર છે.";
+
+function updateWelcome() {
+ const name = currentName();
+
+ document.getElementById("displayName").value =
+  name === "Guest" ? "" : name;
+
+ document.getElementById("welcomeText").textContent =
+  "નમસ્તે " + name +
+  "! GILATAR તમારા અભ્યાસ અને નવી કુશળતાઓ શીખવામાં મદદ કરવા તૈયાર છે.";
 }
 
-async function checkHealth(){
- try{
-  const r=await fetch("/api/health");
-  const d=await r.json();
-  document.getElementById("aiStatus").textContent=(d.ai_available??d.ai)?"Gemini AI: ONLINE":"Gemini AI: NOT CONFIGURED";
-  document.getElementById("searchStatus").textContent=(d.search_available??d.search)?"Internet Search: AVAILABLE":"Search: NOT INSTALLED";
- }catch{
-  document.getElementById("aiStatus").textContent="Server offline";
-  document.getElementById("searchStatus").textContent="Search unavailable";
+
+/* ==================================================
+   SERVER STATUS
+================================================== */
+
+async function checkHealth() {
+ try {
+  const response = await fetch("/api/health");
+  const data = await response.json();
+
+  document.getElementById("aiStatus").textContent =
+   (data.ai_available ?? data.ai)
+    ? "Gemini AI: ONLINE"
+    : "Gemini AI: NOT CONFIGURED";
+
+  document.getElementById("searchStatus").textContent =
+   (data.search_available ?? data.search)
+    ? "Internet Search: AVAILABLE"
+    : "Search: NOT INSTALLED";
+
+ } catch (error) {
+  document.getElementById("aiStatus").textContent = "Server offline";
+  document.getElementById("searchStatus").textContent = "Search unavailable";
  }
 }
 
-function getMemoryContext(){
- return read(KEYS.memory,[]).map(x=>x.text).join("\n").slice(0,4000);
+
+/* ==================================================
+   SMART MEMORY CONTEXT
+================================================== */
+
+function getMemoryContext() {
+ return read(KEYS.memory, [])
+  .map(item => item.text || "")
+  .join("\n")
+  .slice(0, 4000);
 }
 
-async function askAI(){
- const el=document.getElementById("question");
- const button=document.querySelector('#ai button.primary');
- const question=el.value.trim();
- if(!question||button.disabled)return;
- button.disabled=true;button.textContent="GILATAR is thinking...";
- el.value="";
- const chat=read(KEYS.chat,[]);
- chat.push({type:"You",text:question});
- write(KEYS.chat,chat);
+
+/* ==================================================
+   AI TEACHER REQUEST QUEUE
+   Repeated messages are processed one by one.
+================================================== */
+
+const askQueue = [];
+let askQueueRunning = false;
+
+function isClearContinuation(question) {
+ const value = String(question || "")
+  .trim()
+  .toLowerCase()
+  .replace(/[.!?।]+$/g, "");
+
+ return /^(ha|haa|yes|continue|next|go on|more|explain more|aagal|aagad|aagal vadho|આગળ|હા|હા આગળ|ચાલુ રાખો|વધુ સમજાવો)(\s|$)/i.test(value);
+}
+
+function handleQuestionKey(event) {
+ if (event.key === "Enter" && !event.shiftKey) {
+  event.preventDefault();
+  askAI();
+ }
+}
+
+function askAI() {
+ const input = document.getElementById("question");
+ const button = document.getElementById("askButton");
+ const question = input.value.trim();
+
+ if (!question) return;
+
+ input.value = "";
+
+ const previousChat = read(KEYS.chat, []).slice(-16);
+ const chat = read(KEYS.chat, []);
+
+ chat.push({
+  type: "You",
+  text: question
+ });
+
+ write(KEYS.chat, chat);
  renderChat();
 
- const box=document.createElement("div");
- box.className="output";
- box.textContent="GILATAR ઝડપથી જવાબ તૈયાર કરી રહ્યું છે...";
- document.getElementById("chatLog").appendChild(box);
+ askQueue.push({
+  question,
+  previousChat
+ });
 
- try{
-  const r=await fetch("/api/ask",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({
-    question,
-    display_name:currentName(),
-    memory_context:getMemoryContext(),
-     chat_context:chat.slice(-9,-1).map(x=>x.type+": "+x.text).join("\n")
-   })
-  });
-  const d=await r.json();
-  if(!r.ok||!d.success)throw new Error(d.error||"Request failed");
-  box.innerHTML=renderMarkdown(d.answer);
-  chat.push({type:"GILATAR",text:d.answer});
-  write(KEYS.chat,chat);
- }catch(e){
-  const message=String(e?.message||"");
-   if(message.includes("Failed to fetch")){
-    box.textContent="Server સાથે જોડાણ થઈ શક્યું નથી. થોડા સમય પછી ફરી પ્રયાસ કરો.";
-   }else{
-    box.textContent="GILATAR: "+message;
+ document.getElementById("queueStatus").textContent =
+  askQueue.length + " પ્રશ્નો જવાબની રાહમાં છે.";
+
+ button.textContent = askQueueRunning
+  ? "Question queued..."
+  : "Question starting...";
+
+ processAskQueue();
+}
+
+async function processAskQueue() {
+ if (askQueueRunning) return;
+
+ askQueueRunning = true;
+
+ const button = document.getElementById("askButton");
+
+ try {
+  while (askQueue.length > 0) {
+   const item = askQueue.shift();
+
+   button.textContent = askQueue.length > 0
+    ? "Thinking • " + askQueue.length + " queued"
+    : "GILATAR is thinking...";
+
+   const box = document.createElement("div");
+   box.className = "output";
+   box.textContent = "GILATAR જવાબ તૈયાર કરી રહ્યું છે...";
+
+   document.getElementById("chatLog").appendChild(box);
+
+   try {
+    const useContext = isClearContinuation(item.question);
+
+    const response = await fetch("/api/ask", {
+     method: "POST",
+     headers: {
+      "Content-Type": "application/json"
+     },
+     body: JSON.stringify({
+      question: item.question,
+      display_name: currentName(),
+      memory_context: getMemoryContext(),
+
+      // Greetings and new topics do not receive old chat context.
+      chat_context: useContext
+       ? item.previousChat
+          .map(item => item.type + ": " + item.text)
+          .join("\n")
+       : ""
+     })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+     throw new Error(data.error || "Request failed");
+    }
+
+    box.innerHTML = renderMarkdown(data.answer);
+
+    const savedChat = read(KEYS.chat, []);
+
+    savedChat.push({
+     type: "GILATAR",
+     text: data.answer
+    });
+
+    write(KEYS.chat, savedChat);
+
+   } catch (error) {
+    const message = String(error?.message || "");
+
+    box.textContent = message.includes("Failed to fetch")
+     ? "Server સાથે જોડાણ થઈ શક્યું નથી. થોડા સમય પછી ફરી પ્રયાસ કરો."
+     : "GILATAR: " + message;
    }
- }finally{
-  document.getElementById("chatLog").scrollTop=999999;
-  button.disabled=false;button.textContent="Ask GILATAR";
- }
-}
-function renderChat(){
- document.getElementById("chatLog").innerHTML=read(KEYS.chat,[]).slice(-30).map(x=>
- `<div class="item"><strong>${esc(x.type)}</strong><div class="chat-message">${x.type==="GILATAR"?renderMarkdown(x.text):`<p>${esc(x.text)}</p>`}</div></div>`
- ).join("");
-}
-function clearChat(){
- if(confirm("Chat history સાફ કરવી છે?")){
-  write(KEYS.chat,[]);renderChat();
+
+   document.getElementById("chatLog").scrollTop = 999999;
+  }
+
+ } finally {
+  askQueueRunning = false;
+  button.textContent = "Ask GILATAR";
+
+  document.getElementById("queueStatus").textContent =
+   "બધા પ્રશ્નોની પ્રક્રિયા પૂર્ણ થઈ.";
  }
 }
 
-function addTask(){
- const el=document.getElementById("taskInput"),v=el.value.trim();
- if(!v)return;
- const a=read(KEYS.tasks,[]);
- a.push({text:v,done:false});
- write(KEYS.tasks,a);el.value="";renderTasks();updateProgress();
-}
-function renderTasks(){
- document.getElementById("taskList").innerHTML=read(KEYS.tasks,[]).map((x,i)=>
- `<div class="item"><label><input style="width:auto" type="checkbox" ${x.done?"checked":""} onchange="toggleTask(${i},this.checked)"> ${esc(x.text)}</label><button class="secondary" onclick="deleteTask(${i})">Delete</button></div>`
- ).join("");
-}
-function toggleTask(i,v){
- const a=read(KEYS.tasks,[]);if(a[i])a[i].done=v;
- write(KEYS.tasks,a);renderTasks();updateProgress();
-}
-function deleteTask(i){
- const a=read(KEYS.tasks,[]);a.splice(i,1);
- write(KEYS.tasks,a);renderTasks();updateProgress();
-}
-function updateProgress(){
- const a=read(KEYS.tasks,[]);
- document.getElementById("progressText").textContent=
- `Study tasks completed: ${a.filter(x=>x.done).length} / ${a.length}`;
+function renderChat() {
+ const chat = read(KEYS.chat, []).slice(-30);
+
+ document.getElementById("chatLog").innerHTML =
+  chat.map(item =>
+   `<div class="item">
+     <strong>${esc(item.type)}</strong>
+     <div class="chat-message">
+      ${
+       item.type === "GILATAR"
+        ? renderMarkdown(item.text)
+        : `<p>${esc(item.text)}</p>`
+      }
+     </div>
+    </div>`
+  ).join("");
 }
 
-function addMemory(){
- const el=document.getElementById("memoryInput"),v=el.value.trim();
- if(!v)return;
- if(/(api[_ -]?key|password|પાસવર્ડ|otp)/i.test(v)){
-  alert("Password, API key અથવા OTP સાચવશો નહીં.");return;
+function clearChat() {
+ if (!confirm("Chat history સાફ કરવી છે?")) return;
+
+ write(KEYS.chat, []);
+ renderChat();
+}
+
+
+/* ==================================================
+   STUDY TASKS
+================================================== */
+
+function addTask() {
+ const input = document.getElementById("taskInput");
+ const value = input.value.trim();
+
+ if (!value) return;
+
+ const tasks = read(KEYS.tasks, []);
+
+ tasks.push({
+  text: value,
+  done: false
+ });
+
+ write(KEYS.tasks, tasks);
+ input.value = "";
+
+ renderTasks();
+ updateProgress();
+}
+
+function renderTasks() {
+ const tasks = read(KEYS.tasks, []);
+
+ document.getElementById("taskList").innerHTML =
+  tasks.map((task, index) =>
+   `<div class="item">
+     <label>
+      <input type="checkbox"
+       ${task.done ? "checked" : ""}
+       onchange="toggleTask(${index},this.checked)">
+      ${esc(task.text)}
+     </label>
+     <button class="secondary"
+      onclick="deleteTask(${index})">Delete</button>
+    </div>`
+  ).join("");
+}
+
+function toggleTask(index, value) {
+ const tasks = read(KEYS.tasks, []);
+
+ if (tasks[index]) {
+  tasks[index].done = value;
  }
- const a=read(KEYS.memory,[]);
- a.unshift({text:v,date:new Date().toLocaleString()});
- write(KEYS.memory,a);el.value="";renderMemories();
-}
-function renderMemories(){
- document.getElementById("memoryList").innerHTML=read(KEYS.memory,[]).map((x,i)=>
- `<div class="item"><p>${esc(x.text)}</p><button class="secondary" onclick="editMemory(${i})">Edit</button><button class="secondary" onclick="deleteMemory(${i})">Delete</button></div>`
- ).join("");
-}
-function editMemory(i){
- const a=read(KEYS.memory,[]),v=prompt("Edit memory:",a[i]?.text||"");
- if(v===null||!v.trim())return;
- a[i].text=v.trim();write(KEYS.memory,a);renderMemories();
-}
-function deleteMemory(i){
- const a=read(KEYS.memory,[]);a.splice(i,1);write(KEYS.memory,a);renderMemories();
+
+ write(KEYS.tasks, tasks);
+ renderTasks();
+ updateProgress();
 }
 
-function addLibrary(){
- const title=document.getElementById("libTitle").value.trim();
- const body=document.getElementById("libBody").value.trim();
- if(!title||!body)return;
- const a=read(KEYS.library,[]);
- a.unshift({title,body,date:new Date().toLocaleString()});
- write(KEYS.library,a);
- document.getElementById("libTitle").value="";
- document.getElementById("libBody").value="";
+function deleteTask(index) {
+ const tasks = read(KEYS.tasks, []);
+ tasks.splice(index, 1);
+
+ write(KEYS.tasks, tasks);
+ renderTasks();
+ updateProgress();
+}
+
+function updateProgress() {
+ const tasks = read(KEYS.tasks, []);
+
+ document.getElementById("progressText").textContent =
+  "Study tasks completed: " +
+  tasks.filter(task => task.done).length +
+  " / " + tasks.length;
+}
+
+
+/* ==================================================
+   SMART MEMORY
+================================================== */
+
+function addMemory() {
+ const input = document.getElementById("memoryInput");
+ const value = input.value.trim();
+
+ if (!value) return;
+
+ if (/(api[_ -]?key|password|પાસવર્ડ|otp)/i.test(value)) {
+  alert("Password, API key અથવા OTP સાચવશો નહીં.");
+  return;
+ }
+
+ const memories = read(KEYS.memory, []);
+
+ memories.unshift({
+  text: value,
+  date: new Date().toLocaleString()
+ });
+
+ write(KEYS.memory, memories);
+ input.value = "";
+ renderMemories();
+}
+
+function renderMemories() {
+ const memories = read(KEYS.memory, []);
+
+ document.getElementById("memoryList").innerHTML =
+  memories.map((item, index) =>
+   `<div class="item">
+     <p>${esc(item.text)}</p>
+     <button class="secondary"
+      onclick="editMemory(${index})">Edit</button>
+     <button class="secondary"
+      onclick="deleteMemory(${index})">Delete</button>
+    </div>`
+  ).join("");
+}
+
+function editMemory(index) {
+ const memories = read(KEYS.memory, []);
+
+ const value = prompt(
+  "Edit memory:",
+  memories[index]?.text || ""
+ );
+
+ if (value === null || !value.trim()) return;
+
+ memories[index].text = value.trim();
+
+ write(KEYS.memory, memories);
+ renderMemories();
+}
+
+function deleteMemory(index) {
+ const memories = read(KEYS.memory, []);
+ memories.splice(index, 1);
+
+ write(KEYS.memory, memories);
+ renderMemories();
+}
+
+
+/* ==================================================
+   KNOWLEDGE LIBRARY
+================================================== */
+
+function addLibrary() {
+ const title = document.getElementById("libTitle").value.trim();
+ const body = document.getElementById("libBody").value.trim();
+
+ if (!title || !body) return;
+
+ const library = read(KEYS.library, []);
+
+ library.unshift({
+  title,
+  body,
+  date: new Date().toLocaleString()
+ });
+
+ write(KEYS.library, library);
+
+ document.getElementById("libTitle").value = "";
+ document.getElementById("libBody").value = "";
+
  renderLibrary();
 }
-function renderLibrary(){
- document.getElementById("libraryList").innerHTML=read(KEYS.library,[]).map((x,i)=>
- `<div class="item"><strong>${esc(x.title)}</strong><p>${esc(x.body)}</p><button class="secondary" onclick="editLibrary(${i})">Edit</button><button class="secondary" onclick="deleteLibrary(${i})">Delete</button></div>`
- ).join("");
-}
-function editLibrary(i){
- const a=read(KEYS.library,[]);
- const title=prompt("Title:",a[i]?.title||"");
- if(title===null)return;
- const body=prompt("Note:",a[i]?.body||"");
- if(body===null)return;
- a[i].title=title;a[i].body=body;
- write(KEYS.library,a);renderLibrary();
-}
-function deleteLibrary(i){
- const a=read(KEYS.library,[]);a.splice(i,1);write(KEYS.library,a);renderLibrary();
+
+function renderLibrary() {
+ const library = read(KEYS.library, []);
+
+ document.getElementById("libraryList").innerHTML =
+  library.map((item, index) =>
+   `<div class="item">
+     <strong>${esc(item.title)}</strong>
+     <p>${esc(item.body)}</p>
+     <button class="secondary"
+      onclick="editLibrary(${index})">Edit</button>
+     <button class="secondary"
+      onclick="deleteLibrary(${index})">Delete</button>
+    </div>`
+  ).join("");
 }
 
-function addGoal(){
- const el=document.getElementById("goalInput"),v=el.value.trim();
- if(!v)return;
- const a=read(KEYS.goals,[]);a.push({text:v});
- write(KEYS.goals,a);el.value="";renderGoals();
-}
-function renderGoals(){
- document.getElementById("goalList").innerHTML=read(KEYS.goals,[]).map((x,i)=>
- `<div class="item">${esc(x.text)} <button class="secondary" onclick="deleteGoal(${i})">Delete</button></div>`
- ).join("");
-}
-function deleteGoal(i){
- const a=read(KEYS.goals,[]);a.splice(i,1);write(KEYS.goals,a);renderGoals();
-}
-function saveReflection(){
- const el=document.getElementById("reflection"),v=el.value.trim();
- if(!v)return;
- const a=read(KEYS.reflection,[]);
- a.unshift({text:v,date:new Date().toLocaleString()});
- write(KEYS.reflection,a);el.value="";renderReflections();
-}
-function renderReflections(){
- document.getElementById("reflectionList").innerHTML=read(KEYS.reflection,[]).map(x=>
- `<div class="item"><p>${esc(x.text)}</p></div>`
- ).join("");
-}
-function checkEnglish(){
- const v=document.getElementById("englishInput").value.trim();
- document.getElementById("englishOutput").textContent=v?
- "તમારું વાક્ય: "+v+"\nવધુ grammar સમજવા માટે AI Teacherને પૂછો.":
- "કૃપા કરીને વાક્ય લખો.";
+function editLibrary(index) {
+ const library = read(KEYS.library, []);
+
+ const title = prompt(
+  "Title:",
+  library[index]?.title || ""
+ );
+
+ if (title === null) return;
+
+ const body = prompt(
+  "Note:",
+  library[index]?.body || ""
+ );
+
+ if (body === null) return;
+
+ library[index].title = title;
+ library[index].body = body;
+
+ write(KEYS.library, library);
+ renderLibrary();
 }
 
-async function doSearch(){
- const q=document.getElementById("searchQuery").value.trim();
- const out=document.getElementById("searchResults");
- if(!q)return;
- out.textContent="Searching...";
- try{
-  const r=await fetch("/api/search",{
-   method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({query:q})
+function deleteLibrary(index) {
+ const library = read(KEYS.library, []);
+ library.splice(index, 1);
+
+ write(KEYS.library, library);
+ renderLibrary();
+}
+
+
+/* ==================================================
+   PERSONAL GROWTH
+================================================== */
+
+function addGoal() {
+ const input = document.getElementById("goalInput");
+ const value = input.value.trim();
+
+ if (!value) return;
+
+ const goals = read(KEYS.goals, []);
+ goals.push({ text: value });
+
+ write(KEYS.goals, goals);
+
+ input.value = "";
+ renderGoals();
+}
+
+function renderGoals() {
+ const goals = read(KEYS.goals, []);
+
+ document.getElementById("goalList").innerHTML =
+  goals.map((item, index) =>
+   `<div class="item">
+     ${esc(item.text)}
+     <button class="secondary"
+      onclick="deleteGoal(${index})">Delete</button>
+    </div>`
+  ).join("");
+}
+
+function deleteGoal(index) {
+ const goals = read(KEYS.goals, []);
+ goals.splice(index, 1);
+
+ write(KEYS.goals, goals);
+ renderGoals();
+}
+
+function saveReflection() {
+ const input = document.getElementById("reflection");
+ const value = input.value.trim();
+
+ if (!value) return;
+
+ const reflections = read(KEYS.reflection, []);
+
+ reflections.unshift({
+  text: value,
+  date: new Date().toLocaleString()
+ });
+
+ write(KEYS.reflection, reflections);
+
+ input.value = "";
+ renderReflections();
+}
+
+function renderReflections() {
+ const reflections = read(KEYS.reflection, []);
+
+ document.getElementById("reflectionList").innerHTML =
+  reflections.map(item =>
+   `<div class="item"><p>${esc(item.text)}</p></div>`
+  ).join("");
+}
+
+
+/* ==================================================
+   ENGLISH PRACTICE
+================================================== */
+
+function checkEnglish() {
+ const value = document.getElementById("englishInput").value.trim();
+
+ document.getElementById("englishOutput").textContent =
+  value
+   ? "તમારું વાક્ય: " + value +
+     "\nવધુ grammar સમજવા માટે AI Teacherને પૂછો."
+   : "કૃપા કરીને વાક્ય લખો.";
+}
+
+
+/* ==================================================
+   INTERNET SEARCH
+================================================== */
+
+async function doSearch() {
+ const query = document.getElementById("searchQuery").value.trim();
+ const output = document.getElementById("searchResults");
+
+ if (!query) return;
+
+ output.textContent = "Searching...";
+
+ try {
+  const response = await fetch("/api/search", {
+   method: "POST",
+   headers: {
+    "Content-Type": "application/json"
+   },
+   body: JSON.stringify({ query })
   });
-  const d=await r.json();
-  if(!r.ok||!d.success)throw new Error(d.error||"Search failed");
-  out.innerHTML=d.results.length?d.results.map(x=>
-   `<div class="item"><strong><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a></strong><p>${esc(x.body)}</p></div>`
-  ).join(""):"કોઈ પરિણામ મળ્યું નથી.";
- }catch(e){out.textContent=e.message}
+
+  const data = await response.json();
+
+  if (!response.ok || !data.success) {
+   throw new Error(data.error || "Search failed");
+  }
+
+  output.innerHTML = data.results.length
+   ? data.results.map(item =>
+      `<div class="item">
+        <strong>
+         <a href="${esc(item.url)}"
+          target="_blank"
+          rel="noopener noreferrer">
+          ${esc(item.title)}
+         </a>
+        </strong>
+        <p>${esc(item.body)}</p>
+       </div>`
+     ).join("")
+   : "કોઈ પરિણામ મળ્યું નથી.";
+
+ } catch (error) {
+  output.textContent = error.message;
+ }
 }
 
-function downloadBackup(){
- const data={app:"GILATAR",version:"35.0",created:new Date().toISOString(),data:{}};
- Object.values(KEYS).forEach(k=>data.data[k]=read(k,[]));
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download="gilatar_global_backup.json";a.click();
+
+/* ==================================================
+   BACKUP AND RESTORE
+================================================== */
+
+function downloadBackup() {
+ const data = {
+  app: "GILATAR",
+  version: "35.1",
+  created: new Date().toISOString(),
+  data: {}
+ };
+
+ Object.values(KEYS).forEach(key => {
+  data.data[key] = read(key, []);
+ });
+
+ const blob = new Blob(
+  [JSON.stringify(data, null, 2)],
+  { type: "application/json" }
+ );
+
+ const url = URL.createObjectURL(blob);
+ const link = document.createElement("a");
+
+ link.href = url;
+ link.download = "gilatar_global_backup.json";
+ link.click();
+
  URL.revokeObjectURL(url);
- document.getElementById("backupMessage").textContent="Backup download શરૂ થયું.";
-}
-async function restoreBackup(){
- const f=document.getElementById("restoreFile").files[0];
- if(!f){alert("JSON backup file પસંદ કરો.");return}
- try{
-  const d=JSON.parse(await f.text());
-  if(!d.data)throw new Error("Invalid backup");
-  if(!confirm("આ Browserનો સંબંધિત ડેટા બદલાશે. આગળ વધવું છે?"))return;
-  Object.entries(d.data).forEach(([k,v])=>{
-   if(Object.values(KEYS).includes(k))write(k,v);
-  });
-  renderAll();
-  updateWelcome();
-  document.getElementById("backupMessage").textContent="Backup restored.";
- }catch(e){document.getElementById("backupMessage").textContent="Restore error: "+e.message}
+
+ document.getElementById("backupMessage").textContent =
+  "Backup download શરૂ થયું.";
 }
 
+async function restoreBackup() {
+ const file = document.getElementById("restoreFile").files[0];
+
+ if (!file) {
+  alert("JSON backup file પસંદ કરો.");
+  return;
+ }
+
+ try {
+  const data = JSON.parse(await file.text());
+
+  if (!data.data || typeof data.data !== "object") {
+   throw new Error("Invalid backup");
+  }
+
+  if (!confirm(
+   "આ Browserનો સંબંધિત ડેટા બદલાશે. આગળ વધવું છે?"
+  )) {
+   return;
+  }
+
+  const allowedKeys = Object.values(KEYS);
+
+  Object.entries(data.data).forEach(([key, value]) => {
+   if (allowedKeys.includes(key)) {
+    write(key, value);
+   }
+  });
+
+  renderAll();
+
+  document.getElementById("backupMessage").textContent =
+   "Backup restored successfully.";
+
+ } catch (error) {
+  document.getElementById("backupMessage").textContent =
+   "Restore error: " + error.message;
+ }
+}
+
+
+/* ==================================================
+   COURSE LESSONS
+================================================== */
 
 const COURSE_LESSONS = [
- {course:"English", items:[
-  "Alphabet, sounds and pronunciation",
-  "Everyday vocabulary with Gujarati meaning",
-  "Basic sentence structure",
-  "Present, past and future tense",
-  "Questions and answers",
-  "Daily conversation practice",
-  "Reading and writing practice"
- ]},
- {course:"Computer", items:[
-  "Computer parts: hardware and software",
-  "Windows desktop, Start menu and settings",
-  "Files, folders, copy, move and delete",
-  "Typing, keyboard shortcuts and practice",
-  "Internet, browser and safe searching",
-  "Email basics and digital communication",
-  "HTML, CSS and beginner coding concepts"
- ]},
- {course:"Psychology", items:[
-  "Meaning, goals and branches of Psychology",
-  "Research methods and observation",
-  "Brain, nervous system and behaviour",
-  "Learning, memory and forgetting",
-  "Thinking, intelligence and problem solving",
-  "Emotions, motivation and personality",
-  "Social behaviour and communication"
- ]}
+ {
+  course: "English",
+  items: [
+   "Alphabet, sounds and pronunciation",
+   "Everyday vocabulary with Gujarati meaning",
+   "Basic sentence structure",
+   "Present, past and future tense",
+   "Questions and answers",
+   "Daily conversation practice",
+   "Reading and writing practice"
+  ]
+ },
+ {
+  course: "Computer",
+  items: [
+   "Computer parts: hardware and software",
+   "Windows desktop, Start menu and settings",
+   "Files, folders, copy, move and delete",
+   "Typing, keyboard shortcuts and practice",
+   "Internet, browser and safe searching",
+   "Email basics and digital communication",
+   "HTML, CSS and beginner coding concepts"
+  ]
+ },
+ {
+  course: "Psychology",
+  items: [
+   "Meaning, goals and branches of Psychology",
+   "Research methods and observation",
+   "Brain, nervous system and behaviour",
+   "Learning, memory and forgetting",
+   "Thinking, intelligence and problem solving",
+   "Emotions, motivation and personality",
+   "Social behaviour and communication"
+  ]
+ }
 ];
-function getLessonProgress(){
- const value=read(KEYS.lessonProgress,{});
- return value && typeof value==="object" && !Array.isArray(value) ? value : {};
-}
-function toggleLesson(key, checked){
- const progress=getLessonProgress();
- progress[key]=!!checked;
- write(KEYS.lessonProgress,progress);
- renderLessons();
-}
-function renderLessons(){
- const progress=getLessonProgress();
- const host=document.getElementById("lessonCatalog");
- if(!host)return;
- let total=0, done=0;
- host.innerHTML=COURSE_LESSONS.map((course,ci)=>{
-   const rows=course.items.map((lesson,li)=>{
-     const key=ci+"_"+li;
-     total++;
-     if(progress[key])done++;
-     return `<label class="item" style="display:flex;gap:10px;align-items:flex-start">
-       <input style="width:auto;margin-top:4px" type="checkbox" ${progress[key]?"checked":""}
-       onchange="toggleLesson('${key}',this.checked)">
-       <span><strong>${esc(lesson)}</strong><p>${progress[key]?"Completed":"Not completed yet"}</p></span>
-     </label>`;
-   }).join("");
-   return `<div class="tile"><h3>${esc(course.course)} • Lessons</h3>${rows}</div>`;
- }).join("");
- const pct=total?Math.round(done/total*100):0;
- const target=document.getElementById("courseProgressText");
- if(target)target.textContent=`Completed ${done} of ${total} lessons (${pct}%).`;
+
+function getLessonProgress() {
+ const value = read(KEYS.lessonProgress, {});
+
+ return value &&
+  typeof value === "object" &&
+  !Array.isArray(value)
+   ? value
+   : {};
 }
 
-function renderAll(){
- renderTasks();renderGoals();renderMemories();renderLibrary();
- renderReflections();renderChat();updateProgress();updateWelcome();renderLessons();
+function toggleLesson(key, checked) {
+ const progress = getLessonProgress();
+
+ progress[key] = !!checked;
+
+ write(KEYS.lessonProgress, progress);
+ renderLessons();
 }
+
+function renderLessons() {
+ const progress = getLessonProgress();
+ const host = document.getElementById("lessonCatalog");
+
+ if (!host) return;
+
+ let total = 0;
+ let done = 0;
+
+ host.innerHTML = COURSE_LESSONS.map((course, courseIndex) => {
+  const rows = course.items.map((lesson, lessonIndex) => {
+   const key = courseIndex + "_" + lessonIndex;
+
+   total++;
+
+   if (progress[key]) done++;
+
+   return `
+    <label class="item" style="display:flex;gap:10px;align-items:flex-start">
+     <input
+      type="checkbox"
+      style="margin-top:4px"
+      ${progress[key] ? "checked" : ""}
+      onchange="toggleLesson('${key}',this.checked)">
+     <span>
+      <strong>${esc(lesson)}</strong>
+      <p>${progress[key] ? "Completed" : "Not completed yet"}</p>
+     </span>
+    </label>
+   `;
+  }).join("");
+
+  return `
+   <div class="tile">
+    <h3>${esc(course.course)} • Lessons</h3>
+    ${rows}
+   </div>
+  `;
+ }).join("");
+
+ const percentage = total
+  ? Math.round(done / total * 100)
+  : 0;
+
+ const target = document.getElementById("courseProgressText");
+
+ if (target) {
+  target.textContent =
+   `Completed ${done} of ${total} lessons (${percentage}%).`;
+ }
+}
+
+
+/* ==================================================
+   INITIALIZE
+================================================== */
+
+function renderAll() {
+ renderTasks();
+ renderGoals();
+ renderMemories();
+ renderLibrary();
+ renderReflections();
+ renderChat();
+ updateProgress();
+ updateWelcome();
+ renderLessons();
+}
+
 renderAll();
 checkHealth();
+
 </script>
 </body>
 </html>
