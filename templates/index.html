@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#020817">
+<title>GILATAR GLOBAL 30.0</title>
+
+<style>
+:root{
+--bg:#020817;--panel:#091b35;--blue:#42caff;
+--cyan:#8af4ff;--text:#eaf7ff;--muted:#9ab6ce;
+--line:#17446a;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:radial-gradient(circle at top,#123d68,#06152b 45%,#020817);
+color:var(--text);font-family:Segoe UI,Arial,sans-serif;min-height:100vh
+}
+header{text-align:center;padding:25px;background:#031126dd;border-bottom:1px solid var(--line)}
+.brand{color:var(--cyan);letter-spacing:5px;font-weight:bold}
+.online{color:#55e6b1;font-size:12px;margin:8px}
+h1{font-size:36px;margin:5px;text-shadow:0 0 20px var(--blue)}
+.sub{font-size:12px;color:var(--muted);letter-spacing:2px}
+.wrap{max-width:1150px;margin:auto;padding:16px}
+.hero,.panel{
+border:1px solid var(--line);border-radius:16px;
+background:linear-gradient(130deg,#0c2a4d,#07152b);
+padding:20px;margin-bottom:16px
+}
+.hero h2,h2{color:var(--cyan)}
+.muted{color:var(--muted)}
+nav{display:flex;gap:8px;overflow:auto;padding:14px 0;position:sticky;top:0;background:#020817ee;z-index:5}
+nav button,button{
+white-space:nowrap;border:1px solid var(--line);background:#081a32;
+color:var(--text);padding:10px 13px;border-radius:9px;cursor:pointer
+}
+nav button.active{background:#0b3b62}
+.panel{display:none;background:#091b35ee;min-height:220px}
+.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tile,.item{background:#0a2340;border:1px solid var(--line);padding:15px;border-radius:12px;margin:9px 0}
+.tile h3,.item strong{color:var(--cyan)}
+.tile p,.item p{color:var(--muted);white-space:pre-wrap;line-height:1.5}
+label{display:block;color:var(--muted);margin:12px 0 6px}
+input,textarea{
+width:100%;padding:12px;background:#041226;color:white;
+border:1px solid #205078;border-radius:9px;font:inherit
+}
+textarea{min-height:95px;resize:vertical}
+button.primary{background:linear-gradient(100deg,#087bb9,#12b9d5);border:0;margin-top:10px}
+button.secondary{margin:4px}
+.output{white-space:pre-wrap;line-height:1.6;background:#041226;border:1px solid var(--line);padding:14px;border-radius:11px;margin-top:12px}
+.chatlog{max-height:380px;overflow:auto}
+.pill{display:inline-block;border:1px solid var(--line);padding:7px 10px;border-radius:25px;margin:5px;color:var(--muted);font-size:12px}
+footer{text-align:center;color:#7695b3;padding:25px}
+a{color:var(--cyan);overflow-wrap:anywhere}
+@media(max-width:600px){h1{font-size:28px}.wrap{padding:10px}.panel{padding:14px}}
+</style>
+</head>
+
+<body>
+<header>
+<div class="brand">GILATAR</div>
+<div class="online">● GLOBAL AI LEARNING HUB</div>
+<h1>GILATAR GLOBAL 30.0</h1>
+<div class="sub">YOUR PERSONAL DIGITAL WORLD • BLUE HOLOGRAM</div>
+</header>
+
+<div class="wrap">
+
+<section class="hero">
+<h2>🌍 WELCOME TO GILATAR</h2>
+<p class="muted">AI • STUDY • COMPUTER • ENGLISH • PSYCHOLOGY • GROWTH</p>
+<p>એક જ સ્થળે શીખો, પ્રશ્નો પૂછો અને નવી કુશળતાઓ વિકસાવો.</p>
+
+<label>Your Display Name / તમારું નામ</label>
+<input id="displayName" maxlength="40" placeholder="તમારું નામ લખો">
+<button class="primary" onclick="saveName()">Save Name</button>
+
+<div id="welcomeText" class="output">Welcome to GILATAR!</div>
+<div>
+<span class="pill" id="aiStatus">AI checking...</span>
+<span class="pill" id="searchStatus">Search checking...</span>
+<span class="pill">Guest Mode • No Login</span>
+</div>
+</section>
+
+<nav>
+<button class="active" data-tab="home">⌂ Home</button>
+<button data-tab="ai">🧠 AI Teacher</button>
+<button data-tab="study">📘 Study</button>
+<button data-tab="courses">🎓 Courses</button>
+<button data-tab="computer">💻 Computer</button>
+<button data-tab="english">🔤 English</button>
+<button data-tab="psychology">🧠 Psychology</button>
+<button data-tab="growth">🌱 Growth</button>
+<button data-tab="memory">💾 Memory</button>
+<button data-tab="library">📚 Library</button>
+<button data-tab="search">🌐 Search</button>
+<button data-tab="backup">📦 Backup</button>
+</nav>
+
+<section class="panel active" id="home">
+<h2>⌂ GILATAR Home</h2>
+<div class="grid">
+<div class="tile"><h3>AI Teacher</h3><p>તમારા પ્રશ્નોના જવાબ મેળવો.</p><button class="secondary" onclick="showTab('ai')">Open AI</button></div>
+<div class="tile"><h3>Study Planner</h3><p>અભ્યાસનાં કાર્યો ગોઠવો.</p><button class="secondary" onclick="showTab('study')">Open Study</button></div>
+<div class="tile"><h3>Knowledge Library</h3><p>તમારી નોંધો સાચવો.</p><button class="secondary" onclick="showTab('library')">Open Library</button></div>
+<div class="tile"><h3>Learning Progress</h3><p id="progressText">Start learning.</p></div>
+</div>
+<div class="output">AI Identity: મારું નામ GILATAR છે. હું તમારો AI Assistant છું.</div>
+</section>
+
+<section class="panel" id="ai">
+<h2>🧠 GILATAR AI Teacher</h2>
+<p class="muted">ગુજરાતી, Gujarati transliteration અથવા Englishમાં પ્રશ્ન પૂછો.</p>
+<div id="chatLog" class="chatlog"></div>
+<label>Your Question</label>
+<textarea id="question" placeholder="તમારો પ્રશ્ન અહીં લખો..."></textarea>
+<button class="primary" onclick="askAI()">Ask GILATAR</button>
+<button class="secondary" onclick="clearChat()">Clear Chat</button>
+</section>
+
+<section class="panel" id="study">
+<h2>📘 Study Planner</h2>
+<label>આજનું કામ</label>
+<input id="taskInput" placeholder="આજનું અભ્યાસનું કામ">
+<button class="primary" onclick="addTask()">Add Task</button>
+<div id="taskList"></div>
+</section>
+
+<section class="panel" id="courses">
+<h2>🎓 Learning Academy</h2>
+<div class="grid">
+<div class="tile"><h3>Computer Academy</h3><p>Computer Basics, Windows, Files, Internet અને Coding.</p></div>
+<div class="tile"><h3>English Academy</h3><p>Vocabulary, Pronunciation, Grammar અને Speaking.</p></div>
+<div class="tile"><h3>Psychology Academy</h3><p>માનવ વર્તન અને માનસિક પ્રક્રિયાઓનો અભ્યાસ.</p></div>
+<div class="tile"><h3>Personal Growth</h3><p>સમય વ્યવસ્થાપન, લક્ષ્ય અને સારી આદતો.</p></div>
+</div>
+</section>
+
+<section class="panel" id="computer">
+<h2>💻 Computer Academy</h2>
+<div class="grid">
+<div class="tile"><h3>Hardware</h3><p>Computerના સ્પર્શી શકાય એવા ભાગો. ઉદાહરણ: Keyboard, Mouse, Monitor.</p></div>
+<div class="tile"><h3>Software</h3><p>Computer programs. ઉદાહરણ: Windows અને Browser.</p></div>
+<div class="tile"><h3>Files & Folders</h3><p>Fileમાં માહિતી હોય છે. Folder ફાઇલો ગોઠવે છે.</p></div>
+<div class="tile"><h3>Internet</h3><p>દુનિયાભરના કમ્પ્યુટરને જોડતું Network.</p></div>
+</div>
+</section>
+
+<section class="panel" id="english">
+<h2>🔤 English Academy</h2>
+<div class="grid">
+<div class="tile"><h3>Hello</h3><p>ઉચ્ચાર: હેલો<br>અર્થ: નમસ્તે</p></div>
+<div class="tile"><h3>Thank you</h3><p>ઉચ્ચાર: થેન્ક યુ<br>અર્થ: આભાર</p></div>
+<div class="tile"><h3>Please</h3><p>ઉચ્ચાર: પ્લીઝ<br>અર્થ: કૃપા કરીને</p></div>
+<div class="tile"><h3>Learn</h3><p>ઉચ્ચાર: લર્ન<br>અર્થ: શીખવું</p></div>
+</div>
+<label>Practice Sentence</label>
+<input id="englishInput" placeholder="I am learning English.">
+<button class="primary" onclick="checkEnglish()">Check</button>
+<div id="englishOutput" class="output"></div>
+</section>
+
+<section class="panel" id="psychology">
+<h2>🧠 Psychology Academy</h2>
+<div class="grid">
+<div class="tile"><h3>Psychology</h3><p>મનોવિજ્ઞાન માનવ વર્તન અને માનસિક પ્રક્રિયાઓનો વૈજ્ઞાનિક અભ્યાસ છે.</p></div>
+<div class="tile"><h3>Memory</h3><p>માહિતી શીખવી, સંગ્રહવી અને યાદ કરવી.</p></div>
+<div class="tile"><h3>Emotion</h3><p>લાગણીઓ આપણા અનુભવો પ્રત્યેની માનસિક પ્રતિક્રિયાઓ છે.</p></div>
+<div class="tile"><h3>Learning</h3><p>અભ્યાસ અને અનુભવથી જ્ઞાન અથવા કુશળતામાં ફેરફાર થાય છે.</p></div>
+</div>
+<p class="muted">આ વિભાગ શૈક્ષણિક માહિતી માટે છે; વ્યક્તિગત નિદાન કે સારવાર નથી.</p>
+</section>
+
+<section class="panel" id="growth">
+<h2>🌱 Personal Growth</h2>
+<label>આજનું નાનું લક્ષ્ય</label>
+<input id="goalInput" placeholder="આજનું લક્ષ્ય">
+<button class="primary" onclick="addGoal()">Save Goal</button>
+<div id="goalList"></div>
+<label>આજે મેં શું શીખ્યું?</label>
+<textarea id="reflection"></textarea>
+<button class="primary" onclick="saveReflection()">Save Reflection</button>
+<div id="reflectionList"></div>
+</section>
+
+<section class="panel" id="memory">
+<h2>💾 Smart Memory</h2>
+<p class="muted">Memory આ Browserમાં જ સાચવાશે. Password, API Key અથવા OTP સાચવશો નહીં.</p>
+<label>Memory</label>
+<textarea id="memoryInput"></textarea>
+<button class="primary" onclick="addMemory()">Save Memory</button>
+<div id="memoryList"></div>
+</section>
+
+<section class="panel" id="library">
+<h2>📚 Knowledge Library</h2>
+<label>Title</label>
+<input id="libTitle" placeholder="નોંધનું નામ">
+<label>Note</label>
+<textarea id="libBody" placeholder="તમારી નોંધ અહીં લખો..."></textarea>
+<button class="primary" onclick="addLibrary()">Save to Library</button>
+<div id="libraryList"></div>
+</section>
+
+<section class="panel" id="search">
+<h2>🌐 Internet Search</h2>
+<label>શું શોધવું છે?</label>
+<input id="searchQuery" placeholder="Search topic...">
+<button class="primary" onclick="doSearch()">Search Internet</button>
+<div id="searchResults"></div>
+</section>
+
+<section class="panel" id="backup">
+<h2>📦 Backup & Restore</h2>
+<p class="muted">તમારા Browserના Memory, Library, Chat અને Study Tasksનો Backup બનાવો.</p>
+<button class="primary" onclick="downloadBackup()">Download Backup</button>
+<label>Restore JSON Backup</label>
+<input type="file" id="restoreFile" accept=".json,application/json">
+<button class="secondary" onclick="restoreBackup()">Restore Backup</button>
+<div id="backupMessage" class="output"></div>
+</section>
+
+<footer>GILATAR GLOBAL 30.0 • BLUE HOLOGRAM<br>Guest Mode • No Registration</footer>
+</div>
+
+<script>
+"use strict";
+
+const KEYS={
+ memory:"gilatar22_memories",
+ library:"gilatar22_library",
+ chat:"gilatar22_chat",
+ name:"gilatar22_display_name",
+ progress:"gilatar23_learning_progress",
+ tasks:"gilatar24_tasks",
+ goals:"gilatar24_goals",
+ habits:"gilatar24_habits",
+ vault:"gilatar24_vault",
+ challenges:"gilatar25_challenges",
+ courses:"gilatar25_courses",
+ reflection:"gilatar25_reflections"
+};
+
+const read=(k,d=[])=>{
+ try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}
+};
+const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+function showTab(id){
+ document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+function currentName(){
+ return (localStorage.getItem(KEYS.name)||"Guest").trim().slice(0,40)||"Guest";
+}
+function saveName(){
+ const v=document.getElementById("displayName").value.trim().slice(0,40);
+ if(!v){alert("તમારું નામ લખો.");return}
+ localStorage.setItem(KEYS.name,v);
+ updateWelcome();
+}
+function updateWelcome(){
+ const n=currentName();
+ document.getElementById("displayName").value=n==="Guest"?"":n;
+ document.getElementById("welcomeText").textContent="નમસ્તે "+n+"! GILATAR તમારા અભ્યાસ અને નવી કુશળતાઓ શીખવામાં મદદ કરવા તૈયાર છે.";
+}
+
+async function checkHealth(){
+ try{
+  const r=await fetch("/api/health");
+  const d=await r.json();
+  document.getElementById("aiStatus").textContent=d.ai?"Gemini AI: ONLINE":"Gemini AI: NOT CONFIGURED";
+  document.getElementById("searchStatus").textContent=d.search?"Internet Search: AVAILABLE":"Search: NOT INSTALLED";
+ }catch{
+  document.getElementById("aiStatus").textContent="Server offline";
+  document.getElementById("searchStatus").textContent="Search unavailable";
+ }
+}
+
+function getMemoryContext(){
+ return read(KEYS.memory,[]).map(x=>x.text).join("\n").slice(0,4000);
+}
+
+async function askAI(){
+ const el=document.getElementById("question");
+ const question=el.value.trim();
+ if(!question)return;
+ el.value="";
+ const chat=read(KEYS.chat,[]);
+ chat.push({type:"You",text:question});
+ write(KEYS.chat,chat);
+ renderChat();
+
+ const box=document.createElement("div");
+ box.className="output";
+ box.textContent="GILATAR જવાબ તૈયાર કરી રહ્યું છે...";
+ document.getElementById("chatLog").appendChild(box);
+
+ try{
+  const r=await fetch("/api/ask",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    question,
+    display_name:currentName(),
+    memory_context:getMemoryContext(),
+    chat_context:chat.slice(-8).map(x=>x.type+": "+x.text).join("\n")
+   })
+  });
+  const d=await r.json();
+  if(!r.ok||!d.success)throw new Error(d.error||"Request failed");
+  box.textContent=d.answer;
+  chat.push({type:"GILATAR",text:d.answer});
+  write(KEYS.chat,chat);
+ }catch(e){box.textContent="Error: "+e.message}
+ document.getElementById("chatLog").scrollTop=999999;
+}
+function renderChat(){
+ document.getElementById("chatLog").innerHTML=read(KEYS.chat,[]).slice(-30).map(x=>
+ `<div class="item"><strong>${esc(x.type)}</strong><p>${esc(x.text)}</p></div>`
+ ).join("");
+}
+function clearChat(){
+ if(confirm("Chat history સાફ કરવી છે?")){
+  write(KEYS.chat,[]);renderChat();
+ }
+}
+
+function addTask(){
+ const el=document.getElementById("taskInput"),v=el.value.trim();
+ if(!v)return;
+ const a=read(KEYS.tasks,[]);
+ a.push({text:v,done:false});
+ write(KEYS.tasks,a);el.value="";renderTasks();updateProgress();
+}
+function renderTasks(){
+ document.getElementById("taskList").innerHTML=read(KEYS.tasks,[]).map((x,i)=>
+ `<div class="item"><label><input style="width:auto" type="checkbox" ${x.done?"checked":""} onchange="toggleTask(${i},this.checked)"> ${esc(x.text)}</label><button class="secondary" onclick="deleteTask(${i})">Delete</button></div>`
+ ).join("");
+}
+function toggleTask(i,v){
+ const a=read(KEYS.tasks,[]);if(a[i])a[i].done=v;
+ write(KEYS.tasks,a);renderTasks();updateProgress();
+}
+function deleteTask(i){
+ const a=read(KEYS.tasks,[]);a.splice(i,1);
+ write(KEYS.tasks,a);renderTasks();updateProgress();
+}
+function updateProgress(){
+ const a=read(KEYS.tasks,[]);
+ document.getElementById("progressText").textContent=
+ `Study tasks completed: ${a.filter(x=>x.done).length} / ${a.length}`;
+}
+
+function addMemory(){
+ const el=document.getElementById("memoryInput"),v=el.value.trim();
+ if(!v)return;
+ if(/(api[_ -]?key|password|પાસવર્ડ|otp)/i.test(v)){
+  alert("Password, API key અથવા OTP સાચવશો નહીં.");return;
+ }
+ const a=read(KEYS.memory,[]);
+ a.unshift({text:v,date:new Date().toLocaleString()});
+ write(KEYS.memory,a);el.value="";renderMemories();
+}
+function renderMemories(){
+ document.getElementById("memoryList").innerHTML=read(KEYS.memory,[]).map((x,i)=>
+ `<div class="item"><p>${esc(x.text)}</p><button class="secondary" onclick="editMemory(${i})">Edit</button><button class="secondary" onclick="deleteMemory(${i})">Delete</button></div>`
+ ).join("");
+}
+function editMemory(i){
+ const a=read(KEYS.memory,[]),v=prompt("Edit memory:",a[i]?.text||"");
+ if(v===null||!v.trim())return;
+ a[i].text=v.trim();write(KEYS.memory,a);renderMemories();
+}
+function deleteMemory(i){
+ const a=read(KEYS.memory,[]);a.splice(i,1);write(KEYS.memory,a);renderMemories();
+}
+
+function addLibrary(){
+ const title=document.getElementById("libTitle").value.trim();
+ const body=document.getElementById("libBody").value.trim();
+ if(!title||!body)return;
+ const a=read(KEYS.library,[]);
+ a.unshift({title,body,date:new Date().toLocaleString()});
+ write(KEYS.library,a);
+ document.getElementById("libTitle").value="";
+ document.getElementById("libBody").value="";
+ renderLibrary();
+}
+function renderLibrary(){
+ document.getElementById("libraryList").innerHTML=read(KEYS.library,[]).map((x,i)=>
+ `<div class="item"><strong>${esc(x.title)}</strong><p>${esc(x.body)}</p><button class="secondary" onclick="editLibrary(${i})">Edit</button><button class="secondary" onclick="deleteLibrary(${i})">Delete</button></div>`
+ ).join("");
+}
+function editLibrary(i){
+ const a=read(KEYS.library,[]);
+ const title=prompt("Title:",a[i]?.title||"");
+ if(title===null)return;
+ const body=prompt("Note:",a[i]?.body||"");
+ if(body===null)return;
+ a[i].title=title;a[i].body=body;
+ write(KEYS.library,a);renderLibrary();
+}
+function deleteLibrary(i){
+ const a=read(KEYS.library,[]);a.splice(i,1);write(KEYS.library,a);renderLibrary();
+}
+
+function addGoal(){
+ const el=document.getElementById("goalInput"),v=el.value.trim();
+ if(!v)return;
+ const a=read(KEYS.goals,[]);a.push({text:v});
+ write(KEYS.goals,a);el.value="";renderGoals();
+}
+function renderGoals(){
+ document.getElementById("goalList").innerHTML=read(KEYS.goals,[]).map((x,i)=>
+ `<div class="item">${esc(x.text)} <button class="secondary" onclick="deleteGoal(${i})">Delete</button></div>`
+ ).join("");
+}
+function deleteGoal(i){
+ const a=read(KEYS.goals,[]);a.splice(i,1);write(KEYS.goals,a);renderGoals();
+}
+function saveReflection(){
+ const el=document.getElementById("reflection"),v=el.value.trim();
+ if(!v)return;
+ const a=read(KEYS.reflection,[]);
+ a.unshift({text:v,date:new Date().toLocaleString()});
+ write(KEYS.reflection,a);el.value="";renderReflections();
+}
+function renderReflections(){
+ document.getElementById("reflectionList").innerHTML=read(KEYS.reflection,[]).map(x=>
+ `<div class="item"><p>${esc(x.text)}</p></div>`
+ ).join("");
+}
+function checkEnglish(){
+ const v=document.getElementById("englishInput").value.trim();
+ document.getElementById("englishOutput").textContent=v?
+ "તમારું વાક્ય: "+v+"\nવધુ grammar સમજવા માટે AI Teacherને પૂછો.":
+ "કૃપા કરીને વાક્ય લખો.";
+}
+
+async function doSearch(){
+ const q=document.getElementById("searchQuery").value.trim();
+ const out=document.getElementById("searchResults");
+ if(!q)return;
+ out.textContent="Searching...";
+ try{
+  const r=await fetch("/api/search",{
+   method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({query:q})
+  });
+  const d=await r.json();
+  if(!r.ok||!d.success)throw new Error(d.error||"Search failed");
+  out.innerHTML=d.results.length?d.results.map(x=>
+   `<div class="item"><strong><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a></strong><p>${esc(x.body)}</p></div>`
+  ).join(""):"કોઈ પરિણામ મળ્યું નથી.";
+ }catch(e){out.textContent=e.message}
+}
+
+function downloadBackup(){
+ const data={app:"GILATAR",version:"30.0",created:new Date().toISOString(),data:{}};
+ Object.values(KEYS).forEach(k=>data.data[k]=read(k,[]));
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="gilatar_global_backup.json";a.click();
+ URL.revokeObjectURL(url);
+ document.getElementById("backupMessage").textContent="Backup download શરૂ થયું.";
+}
+async function restoreBackup(){
+ const f=document.getElementById("restoreFile").files[0];
+ if(!f){alert("JSON backup file પસંદ કરો.");return}
+ try{
+  const d=JSON.parse(await f.text());
+  if(!d.data)throw new Error("Invalid backup");
+  if(!confirm("આ Browserનો સંબંધિત ડેટા બદલાશે. આગળ વધવું છે?"))return;
+  Object.entries(d.data).forEach(([k,v])=>{
+   if(Object.values(KEYS).includes(k))write(k,v);
+  });
+  renderAll();
+  updateWelcome();
+  document.getElementById("backupMessage").textContent="Backup restored.";
+ }catch(e){document.getElementById("backupMessage").textContent="Restore error: "+e.message}
+}
+
+function renderAll(){
+ renderTasks();renderGoals();renderMemories();renderLibrary();
+ renderReflections();renderChat();updateProgress();updateWelcome();
+}
+renderAll();
+checkHealth();
+</script>
+</body>
+</html>
