@@ -4,6 +4,7 @@ import time
 import sqlite3
 import logging
 import json
+import re
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -22,7 +23,7 @@ except ImportError:
 
 
 # ==================================================
-# GILATAR GLOBAL 33.0
+# GILATAR GLOBAL 34.0
 # ==================================================
 
 load_dotenv()
@@ -31,7 +32,7 @@ BASE_DIR = Path(__file__).resolve().parent
 INSTANCE_DIR = BASE_DIR / "instance"
 INSTANCE_DIR.mkdir(exist_ok=True)
 
-APP_VERSION = "33.0"
+APP_VERSION = "34.0"
 
 GEMINI_API_KEY = (
     os.getenv("GEMINI_API_KEY")
@@ -104,6 +105,19 @@ LANGUAGE:
   answer in Gujarati script when practical.
 - Hindi input: answer in Hindi.
 - English input: answer in simple, clear English.
+
+GREETING AND CONVERSATION:
+- If the current message is only a greeting such as hi, hello, namaste,
+  namste, or નમસ્તે, reply with one short greeting and ask how you can help.
+- Do not bring up an earlier lesson or previous topic in a simple greeting.
+- Treat a clearly new question as a new topic; do not force the previous topic.
+- Use recent chat only when it is clearly relevant to the current question.
+- Do not repeat a long welcome or a list of all learning subjects unnecessarily.
+
+FORMATTING:
+- Use clean Markdown when useful: headings, bold text, lists, and code.
+- Do not print escaped Markdown symbols such as \\* or \\# as visible text.
+- Keep greetings short and ordinary answers concise unless detail is requested.
 
 LEARNING:
 - Teach English, Psychology, Computer Science,
@@ -384,13 +398,6 @@ def home():
 @app.route("/api/ask", methods=["POST"])
 def ask_ai():
 
-    if not client:
-        return json_error(
-            "Gemini AI is not configured. "
-            "Check Render Environment settings.",
-            503
-        )
-
     data = get_json_data()
 
     if data is None:
@@ -463,6 +470,39 @@ def ask_ai():
             + "\n\nLIBRARY REFERENCE:\n"
             + library_context
         )[:MAX_MEMORY_LENGTH]
+
+    # Fast, deterministic greeting replies: no Gemini request is needed.
+    greeting_text = question.strip().lower()
+    greeting_text = re.sub(r"[.!?,\s]+$", "", greeting_text)
+    greeting_text = re.sub(r"^[.!?,\s]+", "", greeting_text)
+    english_greetings = {"hi", "hello", "hey", "good morning", "good afternoon", "good evening"}
+    gujarati_greetings = {"namste", "namaste", "નમસ્તે", "kem cho", "kemcho"}
+
+    if greeting_text in english_greetings:
+        return jsonify({
+            "success": True,
+            "answer": f"Hello {display_name}! How can I help you today?",
+            "assistant": "GILATAR",
+            "user": display_name,
+            "version": APP_VERSION
+        })
+
+    if greeting_text in gujarati_greetings:
+        name_part = "" if display_name == "Guest" else f" {display_name}"
+        return jsonify({
+            "success": True,
+            "answer": f"નમસ્તે{name_part}! કેમ છો? આજે હું તમને શું શીખવામાં મદદ કરું?",
+            "assistant": "GILATAR",
+            "user": display_name,
+            "version": APP_VERSION
+        })
+
+    if not client:
+        return json_error(
+            "Gemini AI is not configured. "
+            "Check Render Environment settings.",
+            503
+        )
 
     if not check_rate_limit("ai", AI_LIMIT):
         return json_error(
@@ -563,7 +603,7 @@ If asked the visitor's name, use the supplied display name.
         if is_retryable_gemini_error(error):
 
             return json_error(
-                "Gemini is temporarily unavailable after retries. "
+                "Gemini is temporarily unavailable. "
                 "Please try again shortly.",
                 503
             )
@@ -742,7 +782,7 @@ def server_error(error):
 if __name__ == "__main__":
 
     print("=" * 52)
-    print("          GILATAR GLOBAL 33.0")
+    print("          GILATAR GLOBAL 34.0")
     print("        CLEAN MODERN • BLUE + PURPLE")
     print("=" * 52)
 
