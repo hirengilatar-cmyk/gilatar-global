@@ -22,7 +22,7 @@ except ImportError:
 
 
 # ==================================================
-# GILATAR GLOBAL 32.0
+# GILATAR GLOBAL 33.0
 # ==================================================
 
 load_dotenv()
@@ -31,7 +31,7 @@ BASE_DIR = Path(__file__).resolve().parent
 INSTANCE_DIR = BASE_DIR / "instance"
 INSTANCE_DIR.mkdir(exist_ok=True)
 
-APP_VERSION = "32.0"
+APP_VERSION = "33.0"
 
 GEMINI_API_KEY = (
     os.getenv("GEMINI_API_KEY")
@@ -327,40 +327,16 @@ def is_retryable_gemini_error(error):
 
 
 def generate_gemini_answer(prompt):
-
-    delays = (2, 4)
-
-    for attempt in range(3):
-
-        try:
-
-            logger.info(
-                "Gemini request attempt %s",
-                attempt + 1
-            )
-
-            return client.models.generate_content(
-                model=GEMINI_MODEL,
-                contents=prompt
-            )
-
-        except Exception as error:
-
-            if (
-                attempt >= 2
-                or not is_retryable_gemini_error(error)
-            ):
-                raise
-
-            wait_time = delays[attempt]
-
-            logger.warning(
-                "Temporary Gemini error. "
-                "Retrying in %s seconds.",
-                wait_time
-            )
-
-            time.sleep(wait_time)
+    """
+    Fast response mode:
+    - Send one Gemini request without waiting through slow retry delays.
+    - A transient provider error is returned promptly to the frontend.
+    """
+    logger.info("Gemini request started (fast response mode).")
+    return client.models.generate_content(
+        model=GEMINI_MODEL,
+        contents=prompt
+    )
 
 
 # ==================================================
@@ -513,8 +489,11 @@ CURRENT LEARNING COURSE:
 CURRENT QUESTION:
 {question}
 
-Answer the current question clearly.
-Use headings and numbered steps when useful.
+Answer the current question clearly and directly.
+For ordinary questions, prefer a short answer (about 3-6 sentences).
+Give detailed explanations, examples, or numbered steps only when the visitor asks
+for detail or the topic genuinely needs it.
+Avoid unnecessary introductions and repeated conclusions.
 Always keep your identity as GILATAR.
 If asked the visitor's name, use the supplied display name.
 """
@@ -763,8 +742,8 @@ def server_error(error):
 if __name__ == "__main__":
 
     print("=" * 52)
-    print("          GILATAR GLOBAL 32.0")
-    print("             BLUE HOLOGRAM")
+    print("          GILATAR GLOBAL 33.0")
+    print("        CLEAN MODERN • BLUE + PURPLE")
     print("=" * 52)
 
     print("Assistant       : GILATAR")
